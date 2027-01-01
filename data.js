@@ -1,0 +1,99 @@
+// Game content: change words, prices and people here.
+
+// kind oven: batch baked in an oven. kind bar: pulled on the espresso machine.
+const ITEMS = {
+  croissant: { name: 'Croissant', kind: 'oven', cost: 6, n: 4, time: 5, price: 6, unlock: 0 },
+  cookie: { name: 'Cookie', kind: 'oven', cost: 4, n: 4, time: 4, price: 5, unlock: 0 },
+  bun: { name: 'Cinnamon bun', kind: 'oven', cost: 9, n: 4, time: 6.5, price: 9, unlock: 70 },
+  tart: { name: 'Strawberry tart', kind: 'oven', cost: 13, n: 4, time: 7.5, price: 13, unlock: 160 },
+  tiramisu: { name: 'Tiramisu', kind: 'oven', cost: 17, n: 4, time: 8.5, price: 17, unlock: 300 },
+  cake: { name: 'Red velvet cake', kind: 'oven', cost: 24, n: 4, time: 10, price: 23, unlock: 480 },
+  espresso: { name: 'Espresso', kind: 'bar', cost: 2, n: 2, time: 2.6, price: 5, unlock: 0 },
+  latte: { name: 'Latte', kind: 'bar', cost: 3, n: 2, time: 3.6, price: 9, unlock: 110 },
+};
+
+const UPGRADES = {
+  lights: { name: 'String lights', cost: 60, icon: 'lights', text: 'Customers wait 15% longer.' },
+  chair1: { name: 'Another armchair', cost: 90, icon: 'chair', text: 'One more reader upstairs, one more club guest.' },
+  oven2: { name: 'Second oven', cost: 110, icon: 'oven', text: 'Bake two things at once.' },
+  plants: { name: 'A happy fern', cost: 140, icon: 'plant', text: 'Everyone tips 1 coin more.' },
+  bar2: { name: 'Second espresso machine', cost: 170, icon: 'espresso', text: 'Pull two drinks at once.' },
+  chair2: { name: 'The big armchair', cost: 220, icon: 'chair', text: 'Another reader, another club guest.' },
+  hot: { name: 'Stone oven floor', cost: 240, icon: 'flame', text: 'Everything bakes 25% faster.' },
+  record: { name: 'Record player', cost: 260, icon: 'record', text: 'Book clubs start warmer.' },
+  cat: { name: 'Crema the shop cat', cost: 320, icon: 'cat', text: 'Nobody minds waiting near a cat. 20% longer.' },
+  oven3: { name: 'Third oven', cost: 380, icon: 'oven', text: 'A full wall of ovens.' },
+};
+
+const TAGS = {
+  romance: ['I want two people to be very stupid about being in love.', 'Something with longing. Serious longing.', 'A love story, but with good arguments in it.'],
+  mystery: ['I want to guess who did it and be wrong.', 'Something with clues. I have a pencil ready.', 'Give me a puzzle and a suspicious household.'],
+  eerie: ['Something to make the stairs at home feel longer.', 'I would like to be a bit frightened, please.', 'Fog. Dread. That sort of thing.'],
+  cosy: ['My week was awful. Something kind, please.', 'I want a book that feels like soup.', 'Something gentle, with a garden or a kitchen in it.'],
+  adventure: ['I have been at a desk all week. Take me somewhere.', 'Something with a map in it, or deserving one.', 'I want a journey that goes wrong.'],
+  weepy: ['I need a good cry and I have brought tissues.', 'Break my heart. Politely.', 'Something I should not read on a bus.'],
+  ideas: ['Something I will still be arguing with on Tuesday.', 'I want my head rearranged a little.', 'A book with one enormous question in it.'],
+};
+const TAG_NAME = { romance: 'Romance', mystery: 'Mystery', eerie: 'Eerie', cosy: 'Cosy', adventure: 'Adventure', weepy: 'Weepy', ideas: 'Big ideas' };
+
+const BOOKS = {
+  pride: { t: 'Pride and Prejudice', a: 'Jane Austen', g: ['romance', 'ideas'], c: '#e58a9b', cost: 0, b: 'Two clever people misjudge each other at several parties.', q: 'When does Elizabeth first suspect she has read someone wrong?' },
+  hound: { t: 'The Hound of the Baskervilles', a: 'Arthur Conan Doyle', g: ['mystery', 'eerie'], c: '#2f6ea8', cost: 0, b: 'A family curse, a moor, and very large footprints.', q: 'Did you believe in the curse, even for a page?' },
+  frank: { t: 'Frankenstein', a: 'Mary Shelley', g: ['eerie', 'ideas'], c: '#3f8a5a', cost: 0, b: 'A student makes a life and refuses to look after it.', q: 'What did the maker owe the one he made?' },
+  anne: { t: 'Anne of Green Gables', a: 'L. M. Montgomery', g: ['cosy', 'weepy'], c: '#c9543f', cost: 0, b: 'An orphan with opinions improves an entire village.', q: 'Who changes more: the girl, or the two who took her in?' },
+  treasure: { t: 'Treasure Island', a: 'Robert Louis Stevenson', g: ['adventure', 'mystery'], c: '#ffcf6b', cost: 0, b: 'A map, a mutiny, and a cook nobody should trust.', q: 'Why do we end up half rooting for Long John Silver?' },
+  women: { t: 'Little Women', a: 'Louisa May Alcott', g: ['weepy', 'cosy'], c: '#a32a3d', cost: 0, b: 'Four sisters grow up, and not all at the same speed.', q: 'Which sister got the ending she actually wanted?' },
+  sultana: { t: "Sultana's Dream", a: 'Begum Rokeya', g: ['ideas', 'adventure'], c: '#8a4fa0', cost: 45, b: 'A nap leads to Ladyland, where women run everything by sunlight.', q: 'What would you keep from Ladyland, and what would you change?' },
+  garden: { t: 'The Secret Garden', a: 'Frances Hodgson Burnett', g: ['cosy', 'mystery'], c: '#5ba36f', cost: 45, b: 'A locked door, a robin, and a cross child softening.', q: 'Was it the garden that healed them, or having a secret?' },
+  eyre: { t: 'Jane Eyre', a: 'Charlotte Brontë', g: ['romance', 'eerie'], c: '#552015', cost: 60, b: 'A governess, a big house, and noises from upstairs.', q: 'Was she right to leave, and was she right to come back?' },
+  alice: { t: "Alice's Adventures in Wonderland", a: 'Lewis Carroll', g: ['adventure', 'ideas'], c: '#7cc0e8', cost: 60, b: 'A sensible girl has a day with no sense in it.', q: 'Is anyone down there actually mad, or only rude?' },
+  moon: { t: 'The Moonstone', a: 'Wilkie Collins', g: ['mystery', 'romance'], c: '#f2ac3c', cost: 75, b: 'A stolen diamond, told by everyone who was there.', q: 'Which narrator would you least like to sit next to?' },
+  gita: { t: 'Gitanjali', a: 'Rabindranath Tagore', g: ['ideas', 'weepy'], c: '#e07a3c', cost: 75, b: 'Poems to read slowly, by a window, in the rain.', q: 'Which poem felt like it was addressed to you?' },
+  wuther: { t: 'Wuthering Heights', a: 'Emily Brontë', g: ['romance', 'eerie'], c: '#4b5a70', cost: 90, b: 'Terrible people, extraordinary weather.', q: 'Is this a love story, or a warning about one?' },
+  time: { t: 'The Time Machine', a: 'H. G. Wells', g: ['adventure', 'ideas'], c: '#2aa198', cost: 90, b: 'Dinner guests hear about the year 802,701.', q: 'Would you have got back into the machine?' },
+  prince: { t: 'The Little Prince', a: 'Antoine de Saint-Exupéry', g: ['weepy', 'ideas'], c: '#ffe08a', cost: 110, b: 'A pilot, a small visitor, and a demanding rose.', q: 'What have you tamed, and are you still responsible for it?' },
+};
+
+// Regulars: they visit, become friends, and come to the club.
+const S = { a: '#ffdcc8', b: '#e8b48c', c: '#b97a50', d: '#7d4a2e', e: '#f3c9a5' };
+const REGULARS = {
+  odette: { name: 'Odette', line: 'Drove the number 9 tram for thirty years.', g: ['mystery', 'romance'], fav: 'tart', look: { skin: S.a, hair: '#d9d3dc', style: 'bun', top: '#8a4fa0', trim: '#ffcf6b', glasses: 1 } },
+  bram: { name: 'Bram', line: 'Sixteen, all black clothes, scared of moths.', g: ['eerie', 'adventure'], fav: 'cookie', look: { skin: S.a, hair: '#3b3146', style: 'beanie', top: '#3b3146', trim: '#e5506a' } },
+  farida: { name: 'Farida', line: 'Night nurse. Reads on the last quiet hour.', g: ['cosy', 'weepy'], fav: 'bun', look: { skin: S.b, hair: '#2aa198', style: 'hijab', top: '#dff3f0', trim: '#2aa198' } },
+  desmond: { name: 'Desmond', line: 'Repairs clocks. Arrives exactly on time.', g: ['ideas', 'mystery'], fav: 'espresso', look: { skin: S.d, hair: '#cfc8cf', style: 'bald', top: '#c9543f', trim: '#ffecef' } },
+  ines: { name: 'Ines', line: 'Botanist. Has soil on everything she owns.', g: ['cosy', 'adventure'], fav: 'croissant', look: { skin: S.e, hair: '#c9543f', style: 'curls', top: '#3f8a5a', trim: '#ffcf6b' } },
+  joon: { name: 'Joon', line: 'Second violin. Cries at overtures.', g: ['romance', 'weepy'], fav: 'latte', look: { skin: S.e, hair: '#241c28', style: 'short', top: '#f2ac3c', trim: '#fff', glasses: 1 } },
+  tolu: { name: 'Tolu', line: 'Studies philosophy and will tell you so.', g: ['ideas', 'eerie'], fav: 'tiramisu', look: { skin: S.d, hair: '#2a1a18', style: 'curls', top: '#e5506a', trim: '#ffecef' } },
+  meera: { name: 'Meera', line: 'Runs marathons. Reads only on trains.', g: ['adventure', 'romance'], fav: 'cake', look: { skin: S.c, hair: '#241418', style: 'pony', top: '#2f6ea8', trim: '#ffcf6b' } },
+};
+const LOOKS = { skin: Object.values(S), hair: ['#241c28', '#552015', '#b5733a', '#e3b15c', '#8d8792', '#8c2f3c'], style: ['short', 'bob', 'long', 'bun', 'pony', 'curls', 'beanie'], top: ['#e58a9b', '#2f6ea8', '#3f8a5a', '#f2ac3c', '#c9543f', '#8a4fa0', '#f5e3d2', '#4b5a70'], trim: ['#fff', '#ffcf6b', '#ffecef', '#17101a'] };
+
+// Book club moments. {n} is the guest in the spotlight. [what Nisha does, warmth, what happens]
+const MOMENTS = [
+  { w: ['farida', 'joon', 'ines'], t: '{n} keeps breathing in to speak, then not speaking.', o: [['Top up their cup and ask quietly', 15, '{n} tells you first. Then, a little louder, tells everyone.'], ['“{n}! Your turn!”', -5, '{n} says it has all been said already. It has not.'], ['Leave them be', 3, 'The moment passes. {n} writes something on a napkin.']] },
+  { w: ['tolu', 'desmond'], t: '{n} has been explaining the same point for six minutes.', o: [['Ask who in the book would disagree', 15, '{n} stops, grins, and argues against themself. Everyone joins in.'], ['Say time is up', 2, '{n} stops. So does everybody else, for a bit.'], ['Nod until it ends', -4, 'It does not end.']] },
+  { w: ['bram', 'tolu', 'odette', 'meera'], t: '“I hated the main character,” says {n}. The room goes still.', o: [['“Good. Tell us exactly when it started”', 15, '{n} has page numbers. The room wakes right up.'], ['Defend the character', 4, 'A decent argument, mostly between the two of you.'], ['Change the subject', -5, '{n} puts the book in their bag.']] },
+  { t: '{n} admits, very quietly, to not finishing the book.', o: [['“Perfect. Guess the ending for us”', 15, 'The guess is better than the real ending. Cheering.'], ['“That is fine”', 6, '{n} relaxes and takes another bite of cake.'], ['Act surprised', -6, '{n} studies the rug.']] },
+  { t: 'Two people start talking at once, then both say “no, you go”.', o: [['Pick one, and promise the other is next', 14, 'You keep the promise. Both points turn out to be the same point.'], ['Wait for them to sort it out', 1, 'They say “no, you go” three more times.'], ['Go ahead and speak yourself', -4, 'Everyone listens politely.']] },
+  { w: ['joon', 'farida', 'odette'], t: '{n} is crying a little at chapter twelve.', o: [['Pass the napkins and read the passage aloud', 15, 'Now everyone is crying. It is the best part of the evening.'], ['Ask if they need some air', 4, '{n} laughs and says no, this is why they came.'], ['Skip to chapter thirteen', -5, 'Nobody wanted to skip chapter twelve.']] },
+  { t: 'The talk has wandered off to somebody’s noisy neighbour.', o: [['“Which character is that neighbour?”', 15, 'An immediate, unanimous answer. Back to the book, louder than before.'], ['Let it run for a while', 5, 'It is a very good story about a trombone.'], ['“Back to the book, please”', -2, 'Everyone sits up straight, like a classroom.']] },
+  { t: 'The rain gets heavy and everyone looks at the window.', o: [['Turn down the lamp and read a page aloud', 14, 'You could hear a crumb drop.'], ['Put the kettle on', 7, 'A good sound to have under a conversation.'], ['Raise your voice over it', -4, 'The rain wins.']] },
+  { w: ['bram', 'meera', 'ines'], t: '{n} has drawn a map of the whole story.', o: [['Lay it on the rug and gather round it', 15, 'Four people are on the floor within a minute.'], ['Say it is lovely', 5, '{n} goes pink and passes it along.'], ['Ask about the theme instead', -5, 'The map goes back into the bag.']] },
+  { w: ['desmond', 'odette'], t: '“In my day,” says {n}, “people read this differently.”', o: [['“How did you read it back then?”', 15, '{n} produces a copy with forty-year-old notes in the margins.'], ['“How do we read it now?”', 7, 'A thoughtful answer from the other side of the rug.'], ['“Times change”', -4, 'They do. Silence falls.']] },
+  { t: '{n} asks what you thought of it, Nisha.', o: [['Tell them about the line you underlined', 15, 'Three other people underlined the same one.'], ['“I want to hear you first”', 4, 'Fair, if a little sneaky.'], ['Say it was nice', -3, 'They were hoping for more than nice.']] },
+];
+const CLOSERS = { t: 'The cups are empty and it is nearly ten. How do you end the evening?', o: [['Everyone reads out one favourite line', 14, 'Somebody reads the last line last. Nobody moves for a moment.'], ['Vote on the next book', 8, 'A close vote. There will be lobbying all week.'], ['Start stacking chairs', -4, 'They take the hint.']] };
+
+const TITLES = [[0, 'Corner secret'], [30, 'Local favourite'], [90, 'Worth the detour'], [190, 'Talk of the town'], [340, 'City institution']];
+
+const STAMPS = {
+  first: ['Opening day', 'Close the shop for the first time'],
+  perfect: ['Golden touch', 'Take out 25 things at the perfect moment'],
+  lend: ['Matchmaker', 'Match 20 readers to the right book'],
+  club5: ['Full heart', 'Host a five-star book club'],
+  clubs4: ['A month of Saturdays', 'Host four book clubs'],
+  calm: ['Nobody left waiting', 'Finish a day with no walk-outs'],
+  friend: ['On first-name terms', 'Reach five hearts with a regular'],
+  shelf: ['No room on the shelf', 'Own every book'],
+  cat: ['Management', 'Bring Crema home'],
+};
