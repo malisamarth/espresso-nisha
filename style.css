@@ -250,6 +250,9 @@ dt,dd{margin:0}dd{font-weight:800;text-align:right}
 .keep p{grid-column:1/-1;font-size:15px;line-height:1.35}
 .card summary{border-top:2px solid var(--pink);padding:12px 13px;font-size:15px;font-weight:800;color:var(--navy);cursor:pointer}
 .safe{margin-top:12px}
+.love{margin:14px 0 2px;text-align:center;font-weight:700;color:var(--ox)}
+.love svg{display:inline-block;width:1em;height:1em;vertical-align:-.12em;fill:#e5506a}
+#title .love{margin:2px 0 0;color:#ffe9ec}
 textarea{width:100%;font:500 16px/1.4 inherit;font-family:inherit;border:2.6px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);padding:10px 12px;resize:none;word-break:break-all;user-select:text;-webkit-user-select:text}
 textarea:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
 

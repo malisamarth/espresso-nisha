@@ -439,7 +439,7 @@
       ${G.keep.length ? `<h3>Scrapbook</h3><div class="list">${[...G.keep].reverse().map(k => `<div class="keep"><b>${TITLES[k.t][1]}</b><small>Week ${k.w}</small><p>${k.s} customers served, ${k.p} golden moments and ${k.l} readers matched.</p></div>`).join('')}</div>` : ''}
       <h3>Stamps</h3><div class="stamps">${Object.entries(STAMPS).map(([k, s]) => `<div class="stamp ${G.stamps.includes(k) ? 'got' : ''}"><b>${s[0]}</b>${s[1]}</div>`).join('')}</div>
       <h3>Regulars</h3><div class="list">${pals.map(([k, r]) => `<div class="pal" data-mood="happy">${person(r.look)}<div><b>${r.name}</b><span class="hearts" role="img" aria-label="${Math.floor(G.friends[k] || 0)} of 5 hearts">${[1, 2, 3, 4, 5].map(i => icon('heart', (G.friends[k] || 0) >= i ? '' : 'off')).join('')}</span><small>${r.line} Loves ${r.g.map(g => TAG_NAME[g].toLowerCase()).join(' and ')}, and ${ITEMS[r.fav].name.toLowerCase()}.</small></div></div>`).join('')}</div>${toMeet && tier() > 2 ? `<p class="note">${toMeet} more ${toMeet > 1 ? 'people have' : 'person has'} yet to find the shop.</p>` : ''}
-      ${G.st.days ? '<h3>Keep it safe</h3><p>Your game is saved on this device. A save code lets you get it back, or move it to another phone.</p>' : ''}<button class="alt safe">Save code</button>`;
+      ${G.st.days ? '<h3>Keep it safe</h3><p>Your game is saved on this device. A save code lets you get it back, or move it to another phone.</p>' : ''}<button class="alt safe">Save code</button><p class="love">With love from sum earth <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C-3 11 4 1 12 7c8-6 15 4 0 14Z"/></svg></p>`;
   }
   function saveCode() {
     if (D) return;
