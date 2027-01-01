@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Espresso Nisha: Books & Bakes</title>
-<meta name="claude:search" content="A cosy, phone-first management game about running a bakery with a library upstairs. The player bakes, pulls espresso, matches customers to books on weekdays, and hosts a book club every Saturday. Drawn like a thick-outlined cartoon doll's house in pink, navy plaid and oxblood. Similar to cafe time-management and cosy shop sims.">
+<meta name="claude:search" content="A cosy, phone-first management game about running a bakery with a library upstairs. The player bakes, pulls espresso, matches customers to books on weekdays, and hosts a book club every Saturday. Shown in 3D as a thick-outlined cartoon doll's house in pink, navy plaid and oxblood. Similar to cafe time-management and cosy shop sims.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#02315c">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,6 +12,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Mochiy+Pop+One&display=swap">
 <link rel="stylesheet" href="style.css">
+<style>
+/* When 3D is running, the drawn rooms and people stay in the page (they set the positions) but are not shown. */
+#app{isolation:isolate}
+#app>#c3{display:block!important;position:absolute;left:0;top:0;z-index:-1;pointer-events:none}
+.three .room,.three .front>img,.three #nisha img,.three .stage .me,.three .seat svg,.three :is(.cust,.gst) .person,.three .st>svg:not(.what){visibility:hidden}
+.three :is(.room,.person,.seat,.st,#nisha img,.front img){animation:none!important}
+.three #title,.three #club:has(.stage),.three #kitchen,.three #counter{background:none}
+.three #counter{border:0}.three #counter::before,.three .floor{display:none}
+.three #t-awn,.three #title h1{background:var(--pink)}
+.three .gst.talk{transform:none}
+</style>
 </head>
 <body>
 <main id="app" data-mode="title">
@@ -67,6 +78,11 @@
 <script src="art.js"></script>
 <script src="data.js"></script>
 <script src="music.js"></script>
+<script>
+  // Tag each drawn person with their look, so the 3D scene can build the same one.
+  { const draw = person; person = (l, extra = '') => draw(l, extra).replace('<svg ', `<svg data-look='${JSON.stringify(l)}' ${extra ? 'data-book="1"' : ''} `); }
+</script>
 <script src="game.js"></script>
+<script type="module" src="scene3d.js"></script>
 </body>
 </html>

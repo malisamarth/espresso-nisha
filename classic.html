@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Espresso Nisha: Books & Bakes</title>
+<meta name="claude:search" content="A cosy, phone-first management game about running a bakery with a library upstairs. The player bakes, pulls espresso, matches customers to books on weekdays, and hosts a book club every Saturday. Drawn like a thick-outlined cartoon doll's house in pink, navy plaid and oxblood. Similar to cafe time-management and cosy shop sims.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#02315c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="nisha.png">
+<link rel="apple-touch-icon" href="nisha.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Mochiy+Pop+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app" data-mode="title">
+
+  <section id="title">
+    <div id="t-awn"></div>
+    <h1>Espresso Nisha<small>Books &amp; Bakes</small></h1>
+    <div class="front">
+      <div id="t-window"></div>
+      <img src="nisha.png" alt="Nisha, with long brown pigtails and a navy plaid top" width="380" height="499">
+    </div>
+    <div class="acts">
+      <button id="go" class="big">Open the shop</button>
+      <button id="t-card" class="alt">Nisha’s library card</button>
+    </div>
+  </section>
+
+  <header id="hud">
+    <div id="t-awn2"></div>
+    <div class="row">
+      <span class="pill" id="h-coin" aria-label="Coins"></span>
+      <div class="day"><b id="h-day"></b><i class="track"><i id="h-sun"></i></i></div>
+      <span class="pill" id="h-rep" aria-label="Reputation"></span>
+      <button id="b-pause" aria-label="Pause"></button>
+    </div>
+  </header>
+
+  <section id="loft" aria-label="Library loft"><div id="seats"></div></section>
+
+  <section id="shop" aria-label="Bakery">
+    <div id="board"></div>
+    <div id="queue"></div>
+    <div id="nisha"><p id="say" hidden></p><img src="nisha.png" alt="Nisha"></div>
+    <div id="counter"></div>
+  </section>
+
+  <section id="kitchen" aria-label="Kitchen">
+    <div id="case" aria-label="Display case"></div>
+    <div id="stations"></div>
+  </section>
+
+  <section id="eve">
+    <nav id="tabs" role="tablist"></nav>
+    <div id="pane"></div>
+    <footer><button id="next" class="big"></button></footer>
+  </section>
+
+  <section id="club"></section>
+
+  <div id="veil" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
+  <div id="toast" role="status"></div>
+</main>
+<script src="art.js"></script>
+<script src="data.js"></script>
+<script src="music.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
