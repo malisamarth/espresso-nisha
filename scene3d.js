@@ -9,6 +9,9 @@ const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ramp = new T.DataTexture(new Uint8Array([120, 120, 120, 255, 205, 205, 205, 255, 255, 255, 255, 255]), 3, 1); ramp.minFilter = ramp.magFilter = T.NearestFilter; ramp.needsUpdate = true;
 const toon = o => new T.MeshToonMaterial({ gradientMap: ramp, ...o });
 const PAINT = toon({ vertexColors: true }), INKM = new T.MeshBasicMaterial({ color: INK3, side: T.BackSide });
+// Nisha gets gentler shadows than the furniture.
+const softRamp = new T.DataTexture(new Uint8Array([205, 205, 205, 255, 236, 236, 236, 255, 255, 255, 255, 255]), 3, 1); softRamp.minFilter = softRamp.magFilter = T.NearestFilter; softRamp.needsUpdate = true;
+const SOFT = new T.MeshToonMaterial({ gradientMap: softRamp, vertexColors: true }), SHARED = new Set([PAINT, INKM, SOFT]);
 const flat = (c, o) => new T.MeshBasicMaterial({ color: c, ...o });
 
 // Collects many shapes into one coloured mesh plus one outline mesh, so a whole person is two draws.
@@ -38,10 +41,10 @@ class Kit {
   pill(rad, len, x, y, z, c, o) { return this.add(new T.CapsuleGeometry(rad, len, 5, 12), c, x, y, z, o); }
   ring(rad, t, x, y, z, c, o) { return this.add(new T.TorusGeometry(rad, t, 6, 22), c, x, y, z, o); }
   tube(pts, rad, c, o) { return this.add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => new T.Vector3(...p))), 22, rad, 7), c, 0, 0, 0, o); }
-  done(shadow = true) {
+  done(shadow = true, paint = PAINT) {
     const out = new T.Group(), g = new T.BufferGeometry(), set = (g, k, a) => g.setAttribute(k, new T.Float32BufferAttribute(a, 3));
     set(g, 'position', this.p); set(g, 'normal', this.n); set(g, 'color', this.c);
-    const m = new T.Mesh(g, PAINT); m.castShadow = m.receiveShadow = shadow; out.add(m);
+    const m = new T.Mesh(g, paint); m.castShadow = m.receiveShadow = shadow; out.add(m);
     if (this.h.length) { const h = new T.BufferGeometry(); set(h, 'position', this.h); out.add(new T.Mesh(h, INKM)); }
     return out;
   }
@@ -88,30 +91,51 @@ function person3(l, book) {
   return g;
 }
 
-/* ---------- Nisha, from her portrait (1 unit = 100 of the picture) ---------- */
-const PLAID = () => picture(128, 128, c => { c.fillStyle = '#053f74'; c.fillRect(0, 0, 128, 128); c.fillStyle = '#02264a'; c.fillRect(0, 0, 128, 22); c.fillRect(0, 0, 22, 128); c.strokeStyle = '#0d0a14'; c.lineWidth = 7; c.strokeRect(0, 0, 128, 128); c.strokeStyle = '#3f79ad'; c.lineWidth = 3; c.beginPath(); c.moveTo(0, 74); c.lineTo(128, 74); c.moveTo(74, 0); c.lineTo(74, 128); c.stroke(); }, 7, 2);
-function nisha3() {
-  const g = new T.Group(), k = new Kit(.055), SK = '#ffecee', H = [1.1, .93, 1], y = 2.82, HR = '#5a2414';
+/* ---------- Nisha, from her portrait (about 4 units tall) ---------- */
+const PLAID = () => picture(128, 128, c => { c.fillStyle = '#0b4f8c'; c.fillRect(0, 0, 128, 128); c.fillStyle = '#053a6b'; c.fillRect(0, 0, 128, 30); c.fillRect(0, 0, 30, 128); c.strokeStyle = '#7fb2dc'; c.lineWidth = 5; c.beginPath(); c.moveTo(0, 78); c.lineTo(128, 78); c.moveTo(78, 0); c.lineTo(78, 128); c.stroke(); }, 6, 2);
+// Her face is painted, then wrapped onto the front of the head. look: open, shut (a blink) or glad.
+const FACE = { phi: 1.15, top: 1.2, tall: 1.15 };
+const face = look => picture(1024, 512, c => {
+  const oval = (x, y, a, b, f, r = 0) => { c.fillStyle = f; c.beginPath(); c.ellipse(x, y, a, b, r, 0, 7); c.fill(); };
+  c.lineCap = c.lineJoin = 'round';
   for (const s of [-1, 1]) {
-    k.cyl(.21, .2, .5, s * .32, .5, 0, SK); k.ball(.27, .2, .4, s * .34, .2, .1, '#2c2a31'); k.box(.2, .05, .22, s * .34, .37, .22, '#fff', { r: [.45, 0, 0], line: .025 });
-    k.pill(.17, .72, s * .74, 1.35, .05, SK, { r: [0, 0, s * .17] });
-    k.ball(.36, .4, .2, s * 1.02, y + .52, -.1, SK, { r: [0, 0, -s * .5] }); k.ball(.15, .18, .06, s * 1.03, y + .52, .075, '#f9dade', { r: [0, 0, -s * .5], line: 0 });
-    // pigtail, tied with a white bow
-    k.add(new T.LatheGeometry(new T.SplineCurve([[.001, 0], [.13, .16], [.28, .5], [.35, .95], [.28, 1.4], [.13, 1.7], [.06, 1.82]].map(p => new T.Vector2(...p))).getPoints(18), 18), HR, s * 1.24, .48, -.2, { r: [0, 0, s * .06] });
-    for (const q of [-1, 1]) k.ring(.15, .055, s * 1.16 + q * .2, 2.24, .1, '#fff', { s: [1.2, .75, 1], r: [0, 0, q * .5], line: .03 });
-    k.ball(.09, .09, .09, s * 1.16, 2.24, .12, '#fff', { line: .03 });
+    const x = 512 + s * 196, y = 205;
+    const g = c.createRadialGradient(x + s * 70, y + 118, 4, x + s * 70, y + 118, 74); g.addColorStop(0, '#ff8fa6dd'); g.addColorStop(.55, '#ff9fb299'); g.addColorStop(1, '#ffb3c100'); c.fillStyle = g; c.fillRect(0, 0, 1024, 512);
+    c.strokeStyle = '#2a0f14';
+    if (look === 'open') {
+      oval(x, y, 68, 90, '#2a0f14'); oval(x, y + 5, 58, 79, '#8c1c2e');
+      c.save(); c.beginPath(); c.ellipse(x, y + 5, 58, 79, 0, 0, 7); c.clip(); const i = c.createLinearGradient(0, y - 75, 0, y + 85); i.addColorStop(0, '#4d0c19'); i.addColorStop(.45, '#94203a'); i.addColorStop(1, '#f0788c'); c.fillStyle = i; c.fillRect(x - 70, y - 90, 140, 190); oval(x, y + 2, 27, 38, '#380810'); oval(x, y + 62, 34, 17, '#ffb3bfaa'); c.restore();
+      oval(x - 20, y - 34, 23, 27, '#fff'); oval(x + 23, y + 30, 11, 13, '#fff'); oval(x - 24, y + 34, 5, 6, '#ffffffcc');
+      c.lineWidth = 15; c.beginPath(); c.ellipse(x, y + 4, 69, 92, 0, Math.PI * 1.12, Math.PI * 1.88); c.stroke(); c.lineWidth = 11; c.beginPath(); c.moveTo(x + s * 58, y - 46); c.quadraticCurveTo(x + s * 76, y - 54, x + s * 88, y - 72); c.stroke();
+    } else { c.lineWidth = 16; c.beginPath(); if (look === 'glad') c.ellipse(x, y + 42, 58, 62, 0, Math.PI * 1.08, Math.PI * 1.92); else c.ellipse(x, y - 8, 58, 40, 0, Math.PI * .08, Math.PI * .92); c.stroke(); }
+    c.strokeStyle = '#6b3020'; c.lineWidth = 9; c.beginPath(); c.ellipse(x - s * 4, y - 92, 40, 20, 0, Math.PI * 1.2, Math.PI * 1.8); c.stroke();
   }
-  k.cyl(.5, .56, .3, 0, .84, 0, '#201d25').cyl(.42, .5, .3, 0, 1.86, 0, SK);
-  k.ball(...H, 0, y, 0, SK); hairCap(k, HR, 1.07, H, y, 7); k.ball(1.12, .85, .8, 0, y + .02, -.34, HR);
-  for (let i = 0; i < 7; i++) k.add(new T.ConeGeometry(.07, .22 + i % 2 * .1, 4), '#b79a8f', (i - 3) * .13, y + .83 - Math.abs(i - 3) * .03, .62, { r: [Math.PI - .9, 0, 0], s: [1, 1, .3], line: 0 });
-  k.tube([[.05, y + .98, 0], [.2, y + 1.3, 0], [.02, y + 1.62, 0], [-.28, y + 1.5, 0], [-.5, y + 1.56, 0]], .035, INK3, { line: 0 }).ball(.3, .3, .3, -.74, y + 1.62, 0, SK);
-  for (const s of [-1, 1]) k.ball(.13, .07, .03, s * .68, y - .3, .7, '#ffb9c4', { line: 0 });
-  k.tube([[.02, y - .3, .955], [.1, y - .37, .93], [0, y - .43, .895]], .025, INK3, { line: 0 });
-  g.add(k.done());
-  const top = new T.Mesh(new T.CylinderGeometry(.52, .6, .84, 24), toon({ map: PLAID() })); top.position.y = 1.36; top.castShadow = true; g.add(top);
-  g.add(new Kit(.055).cyl(.52, .6, .84, 0, 1.36, 0, NAVY).done().children[1]);
-  const e = new Kit(0); for (const s of [-1, 1]) e.ball(.235, .265, .06, s * .44, 0, .88, INK3, { r: [0, s * .42, 0] }).ball(.2, .23, .06, s * .445, 0, .9, '#8c1c2e', { r: [0, s * .42, 0] }).box(.17, .05, .05, s * .66, .2, .8, INK3, { r: [0, s * .6, s * .5] });
-  const eyes = e.done(false); eyes.position.y = y + .02; g.add(eyes); g.userData = { eyes, seed: 2 };
+  c.strokeStyle = '#4a1220'; c.lineWidth = 9;
+  if (look === 'glad') { c.fillStyle = '#a32a3d'; c.beginPath(); c.moveTo(474, 318); c.quadraticCurveTo(512, 332, 550, 318); c.quadraticCurveTo(544, 374, 512, 374); c.quadraticCurveTo(480, 374, 474, 318); c.fill(); c.save(); c.clip(); oval(512, 372, 24, 16, '#ff9fae'); c.restore(); c.stroke(); }
+  else { c.beginPath(); c.moveTo(482, 322); c.quadraticCurveTo(497, 345, 512, 327); c.quadraticCurveTo(527, 345, 542, 322); c.stroke(); }
+});
+// A tube that swells and tapers, for pigtails.
+function swell(pts, rad) { const c = new T.CatmullRomCurve3(pts.map(p => new T.Vector3(...p))), N = 30, R = 14, g = new T.TubeGeometry(c, N, 1, R), P = g.attributes.position; for (let i = 0; i <= N; i++) { const o = c.getPointAt(i / N), r = rad(i / N); for (let j = 0; j <= R; j++) { const k = i * (R + 1) + j; P.setXYZ(k, o.x + (P.getX(k) - o.x) * r, o.y + (P.getY(k) - o.y) * r, o.z + (P.getZ(k) - o.z) * r); } } return g; }
+function nisha3() {
+  const g = new T.Group(), L = .036, k = new Kit(L), SK = '#fff0ef', H = [1.3, 1.1, 1.12], y = 2.45, HR = '#6b2d1a', made = q => q.done(true, SOFT);
+  for (const s of [-1, 1]) {
+    k.cyl(.15, .15, .4, s * .22, .36, 0, SK); k.ball(.22, .17, .3, s * .235, .17, .07, '#3a3742'); k.ball(.225, .06, .305, s * .235, .07, .07, '#fff', { line: .02 }); k.box(.16, .03, .12, s * .235, .315, .17, '#fff', { r: [.5, 0, 0], line: 0 });
+    k.pill(.115, .36, s * .56, 1.06, .1, SK, { r: [-.25, 0, s * .5] });
+    k.ball(.36, .36, .2, s * .93, y + .84, -.1, SK, { r: [0, 0, -s * .5] }); k.ball(.21, .21, .09, s * .94, y + .84, .07, '#ffc2cc', { r: [0, 0, -s * .5], line: 0 });
+  }
+  k.cyl(.43, .47, .24, 0, .64, 0, '#2c2833').cyl(.3, .38, .2, 0, 1.44, 0, SK);
+  k.ball(...H, 0, y, 0, SK, { seg: 36 }); k.ball(1.3, 1.02, .95, 0, y + .06, -.3, HR, { seg: 30 });
+  k.add(new T.SphereGeometry(1, 36, 16, 0, 6.2832, 0, 1.42), HR, 0, y + .07, -.05, { s: [H[0] * 1.06, H[1] * 1.07, H[2] * 1.07], r: [-.5, 0, 0] });
+  // a soft fringe: rounded locks, longest at the sides
+  [[-1.12, .78, .3], [-.78, .6, .33], [-.4, .5, .33], [0, .54, .32], [.4, .46, .33], [.78, .6, .33], [1.12, .78, .3]].forEach(([a, len, w]) => { const v = .6 - Math.abs(a) * .14, q = Math.sqrt(1 - v * v) * 1.045; k.add(new T.LatheGeometry(new T.SplineCurve([[.001, -.5], [.42, -.26], [.86, .08], [.95, .3], [.6, .55], [.001, .66]].map(p => new T.Vector2(p[0] * w, p[1] * len))).getPoints(20), 18), HR, Math.sin(a) * H[0] * q, y + H[1] * v - len * .16, Math.cos(a) * H[2] * q, { r: [-.42, a, 0], order: 'YXZ', s: [1, 1, .34], line: L * .6 }); });
+  const shine = Array.from({ length: 9 }, (_, i) => { const a = -.95 + i * .095, v = .82 + Math.sin(i / 8 * Math.PI) * .1; return [Math.sin(a) * Math.cos(v) * H[0] * 1.07, y + .07 + Math.sin(v) * H[1] * 1.08, -.04 + Math.cos(a) * Math.cos(v) * H[2] * 1.08]; }); k.add(swell(shine, p => .012 + Math.sin(p * Math.PI) * .035), '#c07f63', 0, 0, 0, { line: 0 });
+  g.add(made(k));
+  const top = new T.Mesh(new T.CylinderGeometry(.37, .47, .64, 28), new T.MeshToonMaterial({ map: PLAID(), gradientMap: softRamp })); top.position.y = 1.06; top.castShadow = true; g.add(top, new Kit(L).cyl(.37, .47, .64, 0, 1.06, 0, NAVY).done().children[1]);
+  const looks = { open: face('open'), shut: face('shut'), glad: face('glad') }, skin = new T.Mesh(new T.SphereGeometry(1, 40, 24, Math.PI / 2 - FACE.phi, FACE.phi * 2, FACE.top, FACE.tall), flat('#fff', { map: looks.open, transparent: true, depthWrite: false }));
+  skin.scale.set(H[0] * 1.008, H[1] * 1.008, H[2] * 1.008); skin.position.y = y; g.add(skin);
+  const tails = [-1, 1].map(s => { const t = new Kit(L), o = new T.Group(); t.add(swell([[0, 0, 0], [s * .3, -.18, .02], [s * .44, -.66, .06], [s * .34, -1.12, .12], [s * .08, -1.34, .18], [s * -.02, -1.2, .22]], p => .1 + Math.sin(Math.min(1, p * 1.18) ** .8 * Math.PI) * .25 * (1 - p * .25) - p * .08), HR); for (const q of [-1, 1]) t.ball(.25, .165, .09, q * .21, .07, .17, '#fff', { r: [0, 0, q * .5], line: .03 }); t.ball(.09, .09, .09, 0, .03, .23, '#ffdfe4', { line: .024 }); o.add(made(t)); o.position.set(s * 1.25, y - .34, .22); g.add(o); return o; });
+  const pom = new T.Group(); pom.add(made(new Kit(L).tube([[0, 0, 0], [.16, .25, 0], [.02, .5, 0], [-.22, .48, 0]], .032, INK3, { line: 0 }).ball(.23, .23, .23, -.42, .55, 0, '#ffe1e6'))); pom.position.set(.05, y + 1.12, 0); g.add(pom);
+  g.userData = { seed: 2, tails, pom, skin, looks, show(n) { if (skin.material.map !== looks[n]) { skin.material.map = looks[n]; } } };
   return g;
 }
 
@@ -190,7 +214,7 @@ function start() {
   const chairs = new Map(), skyAt = { t: 0 };
   function prep(r, w, h) {
     const H = h / (w / W); if (r.sc && Math.abs(r.H - H) < .015) return;
-    r.sun?.dispose(); r.sc?.traverse(o => { o.geometry?.dispose(); if (o.isInstancedMesh) o.dispose(); if (o.material && o.material !== PAINT && o.material !== INKM) { o.material.map?.dispose(); o.material.dispose(); } });
+    r.sun?.dispose(); r.live?.forEach(free); r.sc?.traverse(o => { o.geometry?.dispose(); if (o.isInstancedMesh) o.dispose(); if (o.material && !SHARED.has(o.material)) { o.material.map?.dispose(); o.material.dispose(); } });
     r.H = H; r.ey = H / 2 + 1.1; const f = (EYE + r.D) / EYE; r.top = Math.max(H, r.ey + (H - r.ey) * f) + .5;
     const sc = r.sc = new T.Scene(); r.top -= .45; r.by = r.make(r, sc); r.top += .45; r.live = new Map();
     r.amb = new T.HemisphereLight('#ffffff', '#ffe3e0', 1.75); r.sun = new T.DirectionalLight('#fff6ea', 2); r.sun.position.set(-2.2, H + 2.6, 3.6); r.sun.target.position.set(0, H * .3, -r.D * .5); r.sun.castShadow = true; const c = r.sun.shadow.camera, q = Math.max(W, H, r.D) * .75; c.left = -q; c.right = q; c.top = q; c.bottom = -q; c.near = .1; c.far = 16; r.sun.shadow.mapSize.set(1024, 1024); r.sun.shadow.normalBias = .025; r.sun.shadow.radius = 2; sc.add(r.amb, r.sun, r.sun.target);
@@ -199,7 +223,7 @@ function start() {
   // Stand a model on the floor exactly where the page has its element.
   function stand(r, o, b, x, foot, size) { const S = b.width / W, sx = (x - b.left) / S - W / 2, sy = Math.max(.01, (b.bottom - foot) / S), z = -EYE * sy / (r.ey - sy), f = (EYE - z) / EYE; o.position.set(sx * f, 0, Math.max(z, -r.D + .3)); o.scale.setScalar(size / S * f); return f; }
   function follow(r, el, key, make) { let o = r.live.get(el); if (o && o.userData.key !== key) { r.sc.remove(o); free(o); o = null; } if (!o) { o = make(); o.userData.key = key; r.live.set(el, o); r.sc.add(o); } o.userData.on = true; return o; }
-  const free = o => o.traverse(m => { m.geometry?.dispose(); if (m.material && m.material !== PAINT && m.material !== INKM) { m.material.map?.dispose(); m.material.dispose(); } });
+  const free = o => { for (const n in o.userData.looks || {}) o.userData.looks[n].dispose(); o.traverse(m => { m.geometry?.dispose(); if (m.material && !SHARED.has(m.material)) { m.material.map?.dispose(); m.material.dispose(); } }); };
   const turn = (o, a, dt) => o.rotation.y += (a - o.rotation.y) * Math.min(1, dt * 9);
   let last = performance.now(), jump = 0;
   function frame(now) {
@@ -233,7 +257,7 @@ function start() {
       const me = r.sel === '#shop' ? $('#nisha') : el.querySelector(':scope>img'); if (me) {
         const q = me.getBoundingClientRect(), o = follow(r, me, 'nisha', nisha3), hop = me.classList.contains('hop'); jump = r.sel === '#shop' ? (hop ? Math.min(1, jump + dt * 2.9) : 0) : jump;
         stand(r, o, b, q.left + q.width / 2, q.bottom - q.height * .05, q.width * .262); if (r.sel === '#shop') o.position.y = .2 + Math.sin(jump * Math.PI) * .16; o.scale.y *= 1 + (calm ? 0 : Math.sin(t * 2) * .012);
-        turn(o, r.sel === '#shop' ? .45 : r.sel === '.front' ? .3 + Math.sin(t * .6) * .25 : Math.sin(t * .8) * .3, dt); o.userData.eyes.scale.y = t % 5.2 < .13 ? .1 : 1;
+        turn(o, r.sel === '#shop' ? .45 : r.sel === '.front' ? .3 + Math.sin(t * .6) * .25 : Math.sin(t * .8) * .3, dt); const u = o.userData, sway = calm ? 0 : 1; u.show(jump > 0 && r.sel === '#shop' || (r.sel !== '#shop' && t % 9 > 7.2) ? 'glad' : t % 4.4 < .13 ? 'shut' : 'open'); u.tails.forEach((a, i) => a.rotation.z = Math.sin(t * 1.9 + i) * .05 * sway + (i ? 1 : -1) * Math.sin(jump * Math.PI) * .3); u.pom.rotation.z = Math.sin(t * 2.3) * .09 * sway;
       }
       const ct = r.sel === '#shop' && $('#counter'); if (ct) { const q = ct.getBoundingClientRect(), w = q.width / S, h = q.height / S, o = follow(r, ct, 'c' + w.toFixed(2) + h.toFixed(2), () => { const k = new Kit(.02); k.box(w + .2, h, .3, -.1, h / 2, 0, OX).box(w + .3, .07, .42, -.1, h + .03, 0, BLUSH); for (let i = 0; i < 4; i++) k.box(.025, h * .7, .01, -w / 2 + .1 + i * w / 4, h / 2, .155, '#5c0f1b', { line: 0 }); k.cyl(.1, .12, .03, w * .22, h + .09, 0, '#fff').ball(.06, .05, .06, w * .22, h + .14, 0, '#dd9a55'); return k.done(); }); o.position.set(-W / 2 + w / 2, 0, -.18); }
       el.querySelectorAll('.st').forEach(s => {
