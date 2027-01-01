@@ -15,6 +15,11 @@ const ICONS = {
   cake: `<path fill="#7a1726" d="M8 21h32v18H8Z"/><path fill="#ffecef" d="M8 21c0-9 32-9 32 0v6c-3 5-6 0-8 0s-4 6-8 2-5-1-8 1-6-1-8-3Z"/><path fill="#c9243f" d="M20 12c0-6 9-6 8 1-1 3-7 3-8-1Z"/><path stroke="#ff9fae" d="M8 34h32"/>`,
   espresso: `<path fill="#fff" d="M9 18h26c0 12-4 19-13 19S9 30 9 18Z"/><path fill="none" d="M35 21c8-2 8 9-2 8"/><ellipse cx="22" cy="18" rx="13" ry="4" fill="#552015"/><path stroke="#d98443" stroke-width="2" d="M16 18c4 2 8 1 11-1"/><path fill="#f9c3cb" d="M6 40h32"/><path stroke-width="2" d="M19 9c-3-3 2-4 0-7M26 9c-3-3 2-4 0-7"/>`,
   latte: `<path fill="#ffecef" d="M12 11h24l-3 30H15L12 11Z"/><path fill="#c98a5c" d="M13 20h22l-2 21H15Z"/><path fill="#fff" d="M13 15h22v6c-5 4-7-1-11 1s-8 2-11-1Z"/><path d="M12 11h24l-3 30H15L12 11Z"/><path stroke="#fff" stroke-width="2" d="M19 27l1 9"/>`,
+  cutting: `<path fill="#fff" d="M14 13h20l-3 28H17Z"/><path fill="#c67a3c" d="M15 19h18l-2 22H17Z"/><path stroke="#ffffff99" stroke-width="2" d="M20 22l1 16M24 22v16M28 22l-1 16"/><path d="M14 13h20l-3 28H17Z"/><path stroke-width="2" d="M21 8c-3-3 2-4 0-6M28 8c-3-3 2-4 0-6"/>`,
+  maska: `<path fill="#d98b45" d="M5 24C5 7 43 7 43 24Z"/><path stroke="#ffd7a0" d="M15 15c3-2 6-3 9-3"/><path fill="#ffe98a" d="M4 24h40v4c-3 5-6 0-9 1s-4 5-8 2-7 1-10-1-10 1-13-4Z"/><path fill="#e9ad68" d="M6 31c8 3 28 3 36 0 0 11-36 11-36 0Z"/>`,
+  vada: `<path fill="#e8ab62" d="M6 20C6 5 42 5 42 20Z"/><path fill="#d9811f" d="M8 20h32c5 0 5 11 0 11H8c-5 0-5-11 0-11Z"/><path stroke="#3f8a5a" stroke-width="3.400" d="M8 21c4 3 7 0 10 1s6 2 9 0 7 2 13-1"/><path fill="#e8ab62" d="M6 31h36c0 11-36 11-36 0Z"/><path fill="#4f9d6b" stroke-width="1.800" d="M34 9c6-5 11-3 11 1-4 0-7 1-9 3Z"/>`,
+  filter: `<path fill="#dfe6ee" d="M8 27h32l-4 14H12Z"/><path fill="#f2f6fa" d="M14 9h20l-2 21H16Z"/><ellipse cx="24" cy="10" rx="10" ry="3.500" fill="#8a4a26"/><path stroke="#a9b6c4" stroke-width="2" d="M19 16l1 9M12 33h24"/>`,
+  mawa: `<path fill="#c97f3a" d="M10 22h28l-4 19H14Z"/><path d="M17 25l2 13M24 25v13M31 25l-2 13"/><path fill="#eab766" d="M7 22C7 6 41 6 41 22c-5 4-29 4-34 0Z"/><g fill="#fff3dc" stroke-width="1.600"><ellipse cx="18" cy="16" rx="4" ry="2" transform="rotate(-25 18 16)"/><ellipse cx="28" cy="13" rx="4" ry="2" transform="rotate(20 28 13)"/><ellipse cx="32" cy="19" rx="4" ry="2"/></g>`,
   mocha: `<path fill="#fff" d="M9 19h26c0 12-4 19-13 19S9 31 9 19Z"/><path d="M35 22c8-2 8 9-2 8"/><path fill="#fff3f0" d="M9 19c-2-7 5-10 8-7 2-6 11-5 11 0 6-2 10 3 7 7-6 4-20 4-26 0Z"/><path stroke="#552015" d="M15 15l4 3M23 12l3 4M30 15l1 2"/><path fill="#f9c3cb" d="M6 41h32"/>`,
   chai: `<path fill="#d9964f" d="M12 14h24l-4 27H16Z"/><path fill="#f3d2a4" d="M12 14h24l-1 6H13Z"/><path d="M14 27h20M15 33h18"/><path stroke-width="2" d="M20 8c-3-3 2-4 0-6M28 8c-3-3 2-4 0-6"/>`,
   affogato: `<path fill="#dff0f7" d="M9 20h30c0 11-6 15-12 15v5h6M21 40h-6M21 40v-5C15 35 9 31 9 20ZM21 40h6"/><path fill="#6b2a14" d="M11 25h26c-2 7-6 10-13 10s-11-3-13-10Z"/><circle cx="19" cy="17" r="8" fill="#fff3dc"/><circle cx="30" cy="17" r="7.500" fill="#fff3dc"/><path stroke="#552015" d="M17 12c3 1 4 3 4 6"/>`,
@@ -26,7 +31,7 @@ const ICONS = {
   lamp: `<path fill="#ffcf6b" d="M15 7h18l7 17H8Z"/><path d="M24 24v15"/><path fill="#7a1726" d="M14 42c0-5 20-5 20 0Z"/><path d="M32 24v6"/>`,
   basket: `<path d="M12 23C12 3 36 3 36 23"/><path fill="#e89a48" d="M10 22c0-7 9-8 12-2 3-7 14-6 15 2Z"/><path fill="#c98a5c" d="M5 22h38l-5 19H10Z"/><path d="M8 31h32M18 23l2 17M30 23l-2 17"/>`,
   book: `<path fill="#7a1726" d="M10 8h26c2 0 3 1 3 3v29H13c-3 0-4-2-4-4V11c0-2 0-3 1-3Z"/><path fill="#fff" d="M13 34h26v6H13c-4 0-4-6 0-6Z"/><path stroke="#f9c3cb" d="M17 15h14M17 21h9"/>`,
-  coin: `<circle cx="24" cy="24" r="18" fill="#ffcf6b"/><circle cx="24" cy="24" r="11" fill="#f2ac3c" stroke-width="2"/><path stroke="#fff0c4" d="M20 20l4-3"/>`,
+  coin: `<circle cx="24" cy="24" r="18" fill="#ffcf6b"/><circle cx="24" cy="24" r="11" fill="#f2ac3c" stroke-width="2"/><path stroke="#7a4a10" stroke-width="2.400" d="M19 17h11M19 21.500h11M19 17c9 0 9 8.500 1 8.500l7 6.500"/>`,
   star: `<path fill="var(--sf,#ffcf6b)" d="M24 5l6 12 13 2-9.500 9.500L36 42l-12-6-12 6 2.500-13.500L5 19l13-2Z"/>`,
   heart: `<path fill="#e5506a" d="M24 41C10 31 5 25 6 17c1-9 13-11 18-2 5-9 17-7 18 2 1 8-4 14-18 24Z"/>`,
   lock: `<path d="M15 22v-6c0-12 18-12 18 0v6"/><rect x="10" y="22" width="28" height="19" rx="4" fill="#f9c3cb"/>`,
@@ -109,7 +114,7 @@ const roomSvg = (w, h, body, al = 'xMidYMax') =>
 
 /* ---------- things that come and go: weekly moods, upgrades, ranks ---------- */
 const rain = (x, y, w, h, n) => `<g class="u-rain" stroke="#dff0ff" stroke-width="2"><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${Array.from({ length: n }, (_, i) => `<path class="drop" style="animation-delay:-${(i * .37 % 1).toFixed(2)}s" d="M${(i * 37 % w) + 6} ${-16}l-4 13"/>`).join('')}</svg></g>`;
-const bunting = (y, dip) => { const cs = ['#e5506a', '#ffcf6b', '#2f6ea8', '#fff', '#3f8a5a']; let o = ''; for (let i = 0; i < 16; i++) { const x = i * 26 - 4, t = (x % 134) / 134, d = y + dip * 4 * t * (1 - t); o += `<path fill="${cs[i % 5]}" d="M${x} ${d.toFixed(1)}h20l-10 19Z"/>`; } return `<g class="u-fest" stroke-width="2">${o}</g>`; };
+const bunting = (y, dip) => { const cs = ['#e5506a', '#ffcf6b', '#2f6ea8', '#fff', '#3f8a5a']; let o = ''; for (let i = 0; i < 16; i++) { const x = i * 26 - 4, t = (x % 134) / 134, d = y + dip * 4 * t * (1 - t); o += `<path fill="${cs[i % 5]}" d="M${x} ${d.toFixed(1)}h20l-10 19Z"/>`; } for (let i = 0; i < 46; i++) { const x = i * 9 - 4, t = (x % 67) / 67, d = y + 22 + dip * 3 * t * (1 - t); o += `<circle cx="${x}" cy="${d.toFixed(1)}" r="5" stroke-width="1.400" fill="${i % 3 ? '#f28c28' : '#ffcf3f'}"/>`; } return `<g class="u-fest" stroke-width="2">${o}</g>`; };
 const sconce = x => `<g class="u-lamp"><circle class="halo" cx="${x}" cy="84" r="30" fill="#ffdf8a" stroke="none"/><path stroke-width="3" d="M${x} 92v12"/><path fill="#ffcf6b" d="M${x - 6} 74h12l5 18h-22Z"/><circle cx="${x}" cy="106" r="3.500" fill="#7a1726"/></g>`;
 const pile = (x, y, cs) => cs.map((c, i) => `<rect x="${x + (i % 2 ? 3 : 0)}" y="${y - 9 * (i + 1)}" width="${34 - i * 2}" height="9" rx="1.500" fill="${c}"/>`).join('');
 
@@ -119,7 +124,9 @@ const loftArt = () => roomSvg(400, 230, `
   ${shelf(-130, 34, 122, 4, 91)}${shelf(2, 34, 116, 4, 77)}${shelf(284, 34, 116, 4, 1234)}${shelf(410, 34, 122, 4, 555)}
   <path class="sky" d="M150 138V84c0-66 100-66 100 0v54Z"/>
   <g class="moon" stroke="none"><circle cx="222" cy="68" r="11" fill="#fff3cf"/><g fill="#fff"><circle cx="172" cy="74" r="1.600"/><circle cx="188" cy="54" r="1.400"/><circle cx="208" cy="98" r="1.500"/><circle cx="166" cy="104" r="1.300"/></g></g>
-  <path fill="#02315c" class="town" stroke="none" d="M152 137v-20h12v-9l8-7 8 7v9h10v-16h14v12h12v-8l9-8 9 8v6h14v26Z"/>
+  <g stroke="none"><path fill="#02315c" class="town" d="M152 128v-14h8v-8h9v10h8v-18h9v14h12v-10h9v13h8v-7h34v20Z"/><path fill="#2f6f9c" d="M152 126h96v12h-96Z"/></g>
+  <g stroke="#eef6fb" stroke-width="1.300"><path stroke-width="2.200" d="M152 124h40M166 130l5-38 5 38"/><path d="M171 94l-18 30M171 98l-11 26M171 94l18 30M171 98l11 26"/></g>
+  <g stroke-width="1.500"><path fill="#d8a673" d="M213 128v-26h5v-5h3v5h13v-5h3v5h6v26h-10v-13c0-9-10-9-10 0v13Z"/><path d="M213 107h30"/></g>
   ${rain(152, 42, 96, 94, 16)}<path d="M150 138V84c0-66 100-66 100 0v54ZM200 35v103M150 92h100"/><path fill="#7d3a22" d="M142 138h116v8H142Z"/>
   <path fill="#a32a3d" d="M140 32c18-8 24 2 22 24-2 30-8 50-20 74-8-30-9-70-2-98ZM260 32c-18-8-24 2-22 24 2 30 8 50 20 74 8-30 9-70 2-98Z"/>
   <path fill="#7d3a22" d="M-300 208h1000v40h-1000Z"/><path stroke="#552015" d="M-300 219h1000"/>

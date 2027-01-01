@@ -11,6 +11,12 @@ const ITEMS = {
   cake: { name: 'Red velvet cake', kind: 'oven', cost: 24, n: 4, time: 10, price: 23, unlock: 480 },
   espresso: { name: 'Espresso', kind: 'bar', cost: 2, n: 2, time: 2.6, price: 5, unlock: 0 },
   latte: { name: 'Latte', kind: 'bar', cost: 3, n: 2, time: 3.6, price: 9, unlock: 110 },
+  // from the streets and Irani cafés of Mumbai
+  cutting: { name: 'Cutting chai', kind: 'bar', cost: 2, n: 2, time: 3, price: 8, unlock: 90 },
+  maska: { name: 'Bun maska', kind: 'oven', cost: 8, n: 4, time: 5, price: 10, unlock: 130 },
+  vada: { name: 'Vada pav', kind: 'oven', cost: 12, n: 4, time: 6, price: 14, unlock: 240 },
+  filter: { name: 'Filter coffee', kind: 'bar', cost: 4, n: 2, time: 3.8, price: 12, unlock: 380, lv: 4 },
+  mawa: { name: 'Mawa cake', kind: 'oven', cost: 21, n: 4, time: 8, price: 22, unlock: 520, lv: 4 },
   mocha: { name: 'Mocha', kind: 'bar', cost: 5, n: 2, time: 4.2, price: 13, unlock: 420, lv: 4 },
   eclair: { name: 'Coffee éclair', kind: 'oven', cost: 27, n: 4, time: 9, price: 26, unlock: 620, lv: 4 },
   chai: { name: 'Masala chai', kind: 'bar', cost: 5, n: 2, time: 4.6, price: 15, unlock: 560, lv: 5 },
@@ -82,6 +88,9 @@ const BOOKS = {
   choco: { t: 'Charlie and the Chocolate Factory', a: 'Roald Dahl', g: ['cosy', 'adventure'], c: '#7b3f98', cost: 100, b: 'Five golden tickets and very poor workplace safety.', q: 'Which room would have been your downfall?' },
   narnia: { t: 'The Lion, the Witch and the Wardrobe', a: 'C. S. Lewis', g: ['adventure', 'cosy'], c: '#c8a24a', cost: 110, b: 'Four children find a whole winter behind the coats.', q: 'Would you have taken the Turkish delight?' },
   alchem: { t: 'The Alchemist', a: 'Paulo Coelho', g: ['ideas', 'adventure'], c: '#e0913a', cost: 100, b: 'A shepherd follows a dream all the way to the pyramids.', q: 'Did he need to leave home to find it?' },
+  maxcity: { t: 'Maximum City', a: 'Suketu Mehta', g: ['ideas', 'adventure'], c: '#e2b13c', cost: 120, b: 'Mumbai, met one unforgettable person at a time.', q: 'Whose Mumbai was closest to the one you know?' },
+  shanta: { t: 'Shantaram', a: 'Gregory David Roberts', g: ['adventure', 'romance'], c: '#b5482f', cost: 130, b: 'A man on the run falls for a city, at great length.', q: 'Was it Karla he loved, or Bombay?' },
+  serious: { t: 'Serious Men', a: 'Manu Joseph', g: ['ideas', 'weepy'], c: '#56789a', cost: 120, b: 'A clerk in a Mumbai chawl starts a brilliant rumour.', q: 'Did you want Ayyan to get away with it?' },
   orwell: { t: 'Nineteen Eighty-Four', a: 'George Orwell', g: ['ideas', 'eerie'], c: '#5a5f66', cost: 140, lv: 4, b: 'Somebody is always watching, and the coffee is terrible.', q: 'At what point would you have given in?' },
   matilda: { t: 'Matilda', a: 'Roald Dahl', g: ['cosy', 'ideas'], c: '#f08a4b', cost: 130, lv: 4, b: 'A tiny reader versus a headmistress who throws people.', q: 'Which book would you have handed Matilda next?' },
   none: { t: 'And Then There Were None', a: 'Agatha Christie', g: ['mystery', 'eerie'], c: '#2f4858', cost: 140, lv: 4, b: 'Ten guests, one island, steadily fewer guests.', q: 'Who did you suspect first, and how wrong were you?' },
@@ -110,6 +119,9 @@ const REGULARS = {
   joon: { name: 'Joon', line: 'Second violin. Cries at overtures.', g: ['romance', 'weepy'], fav: 'latte', look: { skin: S.e, hair: '#241c28', style: 'short', top: '#f2ac3c', trim: '#fff', glasses: 1 } },
   tolu: { name: 'Tolu', line: 'Studies philosophy and will tell you so.', g: ['ideas', 'eerie'], fav: 'tiramisu', look: { skin: S.d, hair: '#2a1a18', style: 'curls', top: '#e5506a', trim: '#ffecef' } },
   meera: { name: 'Meera', line: 'Runs marathons. Reads only on trains.', g: ['adventure', 'romance'], fav: 'cake', look: { skin: S.c, hair: '#241418', style: 'pony', top: '#2f6ea8', trim: '#ffcf6b' } },
+  kabir: { name: 'Kabir', line: 'Dabbawala. Has never once been late.', g: ['adventure', 'mystery'], fav: 'cutting', look: { skin: S.c, hair: '#ffffff', style: 'beanie', top: '#f5e3d2', trim: '#2f6ea8' } },
+  zubin: { name: 'Zubin', line: 'Runs an Irani café. Calls yours the competition.', g: ['cosy', 'ideas'], fav: 'maska', look: { skin: S.e, hair: '#8d8792', style: 'bald', top: '#4b5a70', trim: '#fff', glasses: 1 } },
+  tara: { name: 'Tara', line: 'Finishes a chapter between Dadar and Churchgate.', g: ['weepy', 'mystery'], fav: 'vada', look: { skin: S.b, hair: '#241c28', style: 'long', top: '#e5506a', trim: '#ffcf6b' } },
   noor: { name: 'Noor', line: 'Paints shop signs. Judges yours, kindly.', g: ['romance', 'ideas'], fav: 'eclair', lv: 4, look: { skin: S.c, hair: '#e5506a', style: 'hijab', top: '#f5e3d2', trim: '#e5506a', glasses: 1 } },
   gus: { name: 'Gus', line: 'Retired lighthouse keeper. Sleeps badly on land.', g: ['eerie', 'weepy'], fav: 'mocha', lv: 4, look: { skin: S.a, hair: '#2f6ea8', style: 'beanie', top: '#f2ac3c', trim: '#02315c' } },
   pilar: { name: 'Pilar', line: 'Detective, off duty. Mostly off duty.', g: ['mystery', 'cosy'], fav: 'chai', lv: 5, look: { skin: S.b, hair: '#241c28', style: 'bob', top: '#4b5a70', trim: '#ffecef' } },
@@ -130,6 +142,8 @@ const MOMENTS = [
   { w: ['bram', 'meera', 'ines'], t: '{n} has drawn a map of the whole story.', o: [['Lay it on the rug and gather round it', 15, 'Four people are on the floor within a minute.'], ['Say it is lovely', 5, '{n} goes pink and passes it along.'], ['Ask about the theme instead', -5, 'The map goes back into the bag.']] },
   { w: ['desmond', 'odette'], t: '“In my day,” says {n}, “people read this differently.”', o: [['“How did you read it back then?”', 15, '{n} produces a copy with forty-year-old notes in the margins.'], ['“How do we read it now?”', 7, 'A thoughtful answer from the other side of the rug.'], ['“Times change”', -4, 'They do. Silence falls.']] },
   { t: '{n} asks what you thought of it, Nisha.', o: [['Tell them about the line you underlined', 15, 'Three other people underlined the same one.'], ['“I want to hear you first”', 4, 'Fair, if a little sneaky.'], ['Say it was nice', -3, 'They were hoping for more than nice.']] },
+  { w: ['tara', 'kabir'], t: '{n} arrives late and drenched. The trains have stopped again.', o: [['Hand over a towel and a hot cutting chai', 15, '{n} tells the whole journey. It is better than chapter nine.'], ['Save them the dry chair', 7, 'A grateful, slightly squelchy sit-down.'], ['Carry on reading', -5, 'Drip. Drip. Drip.']] },
+  { w: ['zubin', 'farida', 'tara'], t: '{n} dips their bun in the chai and the whole room watches.', o: [['Dip yours too', 15, 'Within a minute everyone is dipping. Nobody regrets it.'], ['Offer a spoon', 3, '{n} looks at the spoon with pity.'], ['Point out the crumbs', -5, '{n} dips more quietly.']] },
   { w: ['gus', 'bram'], t: 'The lamp flickers. {n} says, “It does that when someone is lying.”', o: [['“Then who in the book made it flicker?”', 15, 'Everyone accuses a different character. The lamp behaves itself.'], ['Change the bulb', 3, 'Practical. A little less magical.'], ['Laugh it off', -4, '{n} was not joking.']] },
   { w: ['pilar', 'noor'], t: '{n} has spotted a detail that nobody else noticed.', o: [['Have everyone find the page', 15, 'Pages turn all at once. Someone gasps.'], ['“Well spotted”', 5, '{n} nods, and lets it rest there.'], ['Say it is probably nothing', -6, 'It was not nothing.']] },
   { w: ['theo', 'noor', 'gus'], t: '{n} is new to the circle and has sat by the door.', o: [['Swap seats so they are in the middle', 15, 'By the second cup {n} is finishing other people’s sentences.'], ['Wave', 5, '{n} waves back and moves one chair closer.'], ['Ask them to shut the door', -5, 'They do. From the inside, luckily.']] },
@@ -141,8 +155,8 @@ const TITLES = [[0, 'Corner secret'], [30, 'Local favourite'], [90, 'Worth the d
 // From City institution on, every week has its own mood.
 // wait and rush multiply patience and the gap between customers; pay is extra coins per customer; book and bar are the chance of that kind of order.
 const EVENTS = [
-  { name: 'Rainy week', look: 'rain', text: 'People linger, and most of them want a book.', wait: 1.2, book: .3 },
-  { name: 'Street festival', look: 'fest', text: 'A busier street, and everyone pays 3 coins extra.', rush: .85, pay: 3 },
+  { name: 'Monsoon week', look: 'rain', text: 'Everyone ducks in from the rain, and most of them want a book.', wait: 1.2, book: .3 },
+  { name: 'Festival week', look: 'fest', text: 'Marigolds on every door, and everyone pays 3 coins extra.', rush: .85, pay: 3 },
   { name: 'Exam week', look: 'exam', text: 'Students everywhere. Keep the drinks coming.', bar: .35, pay: 1 },
   { name: 'Slow week', look: 'slow', text: 'Fewer people, in no hurry, paying 4 coins extra.', wait: 1.3, rush: 1.2, pay: 4 },
 ];

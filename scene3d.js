@@ -156,6 +156,24 @@ function shell(sc, r, wall, floor, top, W = 3.75, sides = true) {
 }
 const drops = (sc, n, x, y, w, h, z, top) => { const g = new T.Group(); for (let i = 0; i < n; i++) { const m = new T.Mesh(new T.BoxGeometry(.014, .14, .01), flat('#dff0ff')); m.rotation.z = -.25; m.userData = { x: x - w / 2 + (i * .37 % 1) * w, o: i * .61 % 1, y, h, z, top }; g.add(m); } sc.add(g); return g; };
 
+// Outside the window: the sea, the Sea Link, the Gateway of India, and a black and yellow taxi.
+function mumbai(r, sc, night, ww, wh, sill, z) {
+  const g = new T.Group(), rect = (w, h, x, y, d, c, to = g, a = 0) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), flat(c)); m.position.set(x, y, z + d); m.rotation.z = a; to.add(m); return m; }, line = (x1, y1, x2, y2, t, d, c) => rect(Math.hypot(x2 - x1, y2 - y1), t, (x1 + x2) / 2, (y1 + y2) / 2, d, c, g, Math.atan2(y2 - y1, x2 - x1));
+  const base = sill + wh * .17, rad = ww / 2;
+  [.1, .2, .13, .26, .16, .3, .2, .24, .12, .18].forEach((h, i) => rect(ww / 10 + .004, h * wh, -rad + ww / 10 * (i + .5), base + h * wh / 2, .014, '#1d4f7d'));
+  rect(ww, wh * .17, 0, sill + wh * .085, .016, '#3f86b0'); for (let i = 0; i < 5; i++) rect(ww * .13, .007, -rad * .7 + i * ww * .18, sill + wh * (.11 + i % 2 * .035), .017, '#9fd0e6');
+  const tx = -rad * .62, ty = base + wh * .36; line(-rad, base + .01, 0, base + .01, .014, .02, '#f2f7fa'); for (const q of [-1, 1]) { line(tx + q * .045, base - .02, tx, ty, .016, .021, '#f2f7fa'); for (let i = 1; i < 5; i++) line(tx, ty - i * .012, tx + q * i * rad * .1, base + .015, .005, .02, '#f2f7fa'); }
+  const gw = ww * .31, gh = wh * .3, gx = rad * .6, gate = (o, c, d) => { const s = new T.Shape(), a = gw / 2 + o, t = gh + o, n = gw * .15 - o; s.moveTo(-a, -o); s.lineTo(-a, t); s.lineTo(a, t); s.lineTo(a, -o); s.lineTo(n, -o); s.lineTo(n, gh * .45); s.absarc(0, gh * .45, n, 0, Math.PI); s.lineTo(-n, -o); const m = new T.Mesh(new T.ShapeGeometry(s, 10), flat(c)); m.position.set(gx, base - .02, z + d); g.add(m); };
+  const tower = (o, c, d) => [-.44, -.2, .2, .44].forEach(q => { rect(gw * .1 + o * 2, gh * .26 + o * 2, gx + q * gw, base - .02 + gh * 1.1, d, c); const m = new T.Mesh(new T.CircleGeometry(gw * .07 + o, 10), flat(c)); m.position.set(gx + q * gw, base - .02 + gh * 1.25, z + d); g.add(m); });
+  tower(.012, INK3, .022); gate(.012, INK3, .0225); tower(0, '#dcab78', .023); gate(0, '#dcab78', .0235); rect(gw, .012, gx, base - .02 + gh * .82, .024, '#a87445'); for (const q of [-1, 1]) rect(gw * .1, gh * .3, gx + q * gw * .34, base - .02 + gh * .32, .024, '#a87445');
+  rect(ww, wh * .065, 0, sill + wh * .032, .026, '#4a4552'); sc.add(g);
+  // the lights along Marine Drive come on at night
+  for (let i = 0; i < 15; i++) { const m = new T.Mesh(new T.CircleGeometry(.011, 8), flat('#ffdf8a')); m.position.set(-rad + ww * (i + .5) / 15, sill + wh * (.085 + Math.sin(i / 14 * Math.PI) * .035), z + .027); night.add(m); }
+  const edge = [new T.Plane(new T.Vector3(1, 0, 0), rad), new T.Plane(new T.Vector3(-1, 0, 0), rad)], cab = new T.Group(), part = (geo, c, x, y, d) => { const m = new T.Mesh(geo, flat(c, { clippingPlanes: edge })); m.position.set(x, y, d); cab.add(m); };
+  part(new T.PlaneGeometry(.215, .075), INK3, 0, .045, 0); part(new T.PlaneGeometry(.125, .065), INK3, -.005, .1, 0); part(new T.PlaneGeometry(.195, .055), '#26222b', 0, .045, .001); part(new T.PlaneGeometry(.105, .05), '#ffcf3f', -.005, .1, .001); for (const q of [-1, 1]) { part(new T.PlaneGeometry(.04, .03), '#cfe9f5', -.005 + q * .024, .095, .002); part(new T.CircleGeometry(.025, 12), INK3, q * .06, .015, .002); part(new T.CircleGeometry(.011, 10), '#cfc8cf', q * .06, .015, .003); } part(new T.CircleGeometry(.01, 8), '#fff3b8', .093, .05, .002);
+  cab.scale.setScalar(ww); cab.position.set(0, sill + wh * .012, z + .03); sc.add(cab); r.cab = { o: cab, far: rad + .2 };
+}
+
 function buildLoft(r, sc) {
   const top = r.top, z = -r.D, by = {}, add = (n, o) => { sc.add(o); (by[n] = by[n] || []).push(o); return o; };
   shell(sc, r, (w, h) => toon({ map: picture(64, 64, c => { c.fillStyle = '#0d4678'; c.fillRect(0, 0, 64, 64); c.fillStyle = '#125085'; c.fillRect(0, 0, 18, 64); }, w * 2.6, 1) }), (w, d) => toon({ map: picture(128, 128, c => { c.fillStyle = '#8a4327'; c.fillRect(0, 0, 128, 128); c.fillStyle = '#7d3a22'; c.fillRect(0, 64, 128, 64); c.fillStyle = '#4a1c12'; c.fillRect(0, 0, 128, 5); c.fillRect(0, 64, 128, 5); c.fillRect(20, 0, 4, 64); c.fillRect(84, 64, 4, 64); }, w * .7, d * 1.6) }), top);
@@ -164,7 +182,7 @@ function buildLoft(r, sc) {
   const s = new T.Shape(); s.moveTo(-rad, sill); s.lineTo(rad, sill); s.lineTo(rad, sy); s.absarc(0, sy, rad, 0, Math.PI); s.lineTo(-rad, sill);
   const sky = new T.Mesh(new T.ShapeGeometry(s, 20), flat('#bfe0f2')); sky.position.z = z + .01; sc.add(sky); r.sky = sky.material;
   const moon = new T.Group(); moon.add(new T.Mesh(new T.CircleGeometry(.1, 20), flat('#fff3cf'))); moon.children[0].position.set(rad * .45, sy + rad * .3, z + .02); [[-.6, .1], [-.3, .5], [.1, -.1], [-.7, -.3]].forEach(([a, b]) => { const q = new T.Mesh(new T.CircleGeometry(.014, 8), flat('#fff')); q.position.set(a * rad, sy + b * rad, z + .02); moon.add(q); }); sc.add(moon); r.moon = moon;
-  const k = new Kit(.02), town = new Kit(0); [.3, .48, .24, .42, .2, .38, .3].forEach((h, i) => town.box(ww / 7 + .005, h * wh * .6, .01, -rad + ww / 7 * (i + .5), sill + h * wh * .3, z + .03, NAVY)); sc.add(town.done(false));
+  const k = new Kit(.02); mumbai(r, sc, moon, ww, wh, sill, z);
   k.tube(Array.from({ length: 15 }, (_, i) => { const a = Math.PI * i / 14; return [Math.cos(a) * rad, sy + Math.sin(a) * rad, z + .05]; }), .03, WOOD); for (const q of [-1, 1]) k.box(.06, sy - sill, .07, q * rad, (sy + sill) / 2, z + .05, WOOD);
   k.box(.035, wh, .05, 0, sill + wh / 2, z + .05, WOOD, { line: .01 }).box(ww, .035, .05, 0, sill + wh * .48, z + .05, WOOD, { line: .01 }).box(ww + .25, .07, .26, 0, sill - .03, z + .13, WOOD);
   for (const q of [-1, 1]) { for (let i = 0; i < 3; i++) k.pill(.06, Math.max(.1, wh * .86), q * (rad + .03 + i * .075), sill + wh * .5, z + .12 + i % 2 * .03, WINE, { r: [0, 0, q * .03] }); k.ball(.15, .05, .08, q * (rad + .1), sill + wh * .34, z + .16, BUTTER); }
@@ -198,6 +216,8 @@ function buildShop(r, sc) {
   const ba = new Kit(.016); ba.cyl(.19, .14, .17, 0, 0, 0, '#c98a5c').ring(.17, .014, 0, .1, 0, INK3, { line: 0, s: [1, 1.3, 1] }); for (let i = 0; i < 3; i++) ba.ball(.08, .06, .08, (i - 1) * .1, .1, .02, '#e89a48'); const bo = ba.done(); bo.position.set(sx - .22, sy - .27, z + .2); add('basket', bo);
   const ti = new Kit(.016); ti.cyl(.14, .14, .05, 0, 0, 0, BUTTER, { r: [1.57, 0, 0] }).cyl(.1, .1, .055, 0, 0, .006, '#fff', { r: [1.57, 0, 0], line: 0 }).box(.015, .08, .01, 0, .03, .04, INK3, { line: 0 }).box(.05, .015, .01, .02, 0, .04, INK3, { line: 0 }); const to = ti.done(); to.position.set(sx + .24, sy - .2, z + .16); add('timer', to);
   const fl = new Kit(.01), cs = ['#e5506a', '#ffcf6b', '#2f6ea8', '#ffffff', '#3f8a5a'], tri = new T.CylinderGeometry(.1, .1, .012, 3), fz = z * .45; for (let i = 0; i < 17; i++) { const x = -W / 2 + .1 + i * W / 17, y = top - .12 - Math.abs(Math.sin(i * Math.PI / 5.6)) * .1; fl.add(tri, cs[i % 5], x, y, fz, { r: [1.57, 0, 0], s: [1, 1, 1.1] }); } add('fest', fl.done());
+  // marigold garlands along the back wall and over the door
+  const mg = new Kit(.008), bud = (x, y, d, i) => mg.ball(.036, .036, .034, x, y, d, i % 3 ? '#f28c28' : '#ffcf3f', { seg: 9 }); for (let i = 0; i < 52; i++) { const x = -W / 2 + .05 + i * (W - .1) / 51; bud(x, top - .14 - Math.abs(Math.sin(i * Math.PI / 8.5)) * .16, z + .06, i); } for (let i = 0; i < 9; i++) bud(dx - .32 + i * .08, dh + .01 - Math.sin(i / 8 * Math.PI) * .07, z + .16, i); for (const q of [-1, 1]) for (let i = 0; i < 4; i++) bud(dx + q * .33, dh - .06 - i * .068, z + .16, i); add('fest', mg.done());
   const um = new Kit(.014); um.cyl(.12, .1, .3, 0, .15, 0, '#8d8792').add(new T.ConeGeometry(.07, .5, 8), '#e5506a', 0, .48, 0, { r: [Math.PI, 0, .1] }).tube([[.03, .7, 0], [.04, .86, 0], [.1, .88, 0], [.12, .82, 0]], .014, INK3, { line: 0 }); const uo = um.done(); uo.position.set(dx - .52, 0, z + .25); add('rain', uo);
   const pu = new Kit(0); pu.cyl(.3, .3, .006, .9, .01, -.5, '#9fd0ea', { s: [1, 1, .5] }).cyl(.2, .2, .006, .1, .01, -.3, '#9fd0ea', { s: [1, 1, .5] }); add('rain', pu.done(false)); r.drops = add('rain', drops(sc, 7, dx, dh * .47, .42, dh * .44, z + .121)); return by;
 }
@@ -208,7 +228,7 @@ function buildKitchen(r, sc) {
 /* ---------- drawing ---------- */
 const ROOMS = [{ sel: '.front', make: buildLoft, D: 2.1 }, { sel: '#loft', make: buildLoft, D: 1.5 }, { sel: '#shop', make: buildShop, D: 1.5 }, { sel: '#club .stage', make: buildLoft, D: 4.6 }, { sel: '#kitchen', make: buildKitchen, D: 3.4, lit: 1 }];
 function start() {
-  const gl = new T.WebGLRenderer({ antialias: true, alpha: true }); gl.domElement.id = 'c3'; gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap; gl.setScissorTest(true); app.prepend(gl.domElement); app.classList.add('three');
+  const gl = new T.WebGLRenderer({ antialias: true, alpha: true }); gl.domElement.id = 'c3'; gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFSoftShadowMap; gl.setScissorTest(true); gl.localClippingEnabled = true; app.prepend(gl.domElement); app.classList.add('three');
   let W0 = 0, H0 = 0, dpr = 1, ex = 0, ey = 0, tx = 0, ty = 0, seen = 0;
   addEventListener('pointermove', e => { const b = app.getBoundingClientRect(); tx = T.MathUtils.clamp((e.clientX - b.left) / b.width * 2 - 1, -1, 1) * .75; ty = T.MathUtils.clamp((e.clientY - b.top) / b.height * 2 - 1, -1, 1) * -.25; seen = performance.now(); });
   const chairs = new Map(), skyAt = { t: 0 };
@@ -241,6 +261,7 @@ function start() {
       const sk = el.querySelector('.sky'); if (sk && r.sky && now - (r.skyT || -1e9) > 250) { r.skyT = now; r.sky.color.setStyle(getComputedStyle(sk).fill); if (app.classList.contains('has-rain')) r.sky.color.lerp(new T.Color('#7f8b96'), .6); }
       const dim = night && r.make === buildLoft ? 1 : night && !r.lit ? .5 : 0; r.amb.intensity += (1.75 - dim * .55 - r.amb.intensity) * .08; r.sun.intensity += (2 - dim * .6 - r.sun.intensity) * .08; r.sun.color.lerp(new T.Color(dim ? '#ffd9a0' : '#fff6ea'), .08);
       if (r.moon) r.moon.visible = night; if (r.halos) for (const h of r.halos) h.opacity = night ? .42 : .14; if (r.beam) { r.beam.visible &&= !night; r.beam.children.forEach(m => m.material.opacity = .2 + Math.sin(t) * .06); }
+      if (r.cab) { const p = calm ? .5 : t / 11 % 1; r.cab.o.position.x = (p * 2.4 - 1.2) * r.cab.far; r.cab.o.visible = !calm || p === .5; }
       if (r.cat) r.cat.rotation.z = Math.sin(t * 1.3) * .03;
       if (r.drops?.visible) for (const m of r.drops.children) { const u = m.userData, p = (u.o + (calm ? 0 : t * 1.3)) % 1, y = u.y + u.h * (1 - p); m.position.set(u.x + p * -.06, y, u.z); m.visible = y > u.y + .07 && y + .08 < (u.top ? u.top(m.position.x) : u.y + u.h); }
       for (const o of r.live.values()) o.userData.on = false;
