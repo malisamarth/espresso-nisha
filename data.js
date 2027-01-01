@@ -1,5 +1,6 @@
 // Game content: change words, prices and people here.
 
+// lv: the rank (place in TITLES, counting from 0) at which a thing turns up. None means from the start.
 // kind oven: batch baked in an oven. kind bar: pulled on the espresso machine.
 const ITEMS = {
   croissant: { name: 'Croissant', kind: 'oven', cost: 6, n: 4, time: 5, price: 6, unlock: 0 },
@@ -10,6 +11,13 @@ const ITEMS = {
   cake: { name: 'Red velvet cake', kind: 'oven', cost: 24, n: 4, time: 10, price: 23, unlock: 480 },
   espresso: { name: 'Espresso', kind: 'bar', cost: 2, n: 2, time: 2.6, price: 5, unlock: 0 },
   latte: { name: 'Latte', kind: 'bar', cost: 3, n: 2, time: 3.6, price: 9, unlock: 110 },
+  mocha: { name: 'Mocha', kind: 'bar', cost: 5, n: 2, time: 4.2, price: 13, unlock: 420, lv: 4 },
+  eclair: { name: 'Coffee éclair', kind: 'oven', cost: 27, n: 4, time: 9, price: 26, unlock: 620, lv: 4 },
+  chai: { name: 'Masala chai', kind: 'bar', cost: 5, n: 2, time: 4.6, price: 15, unlock: 560, lv: 5 },
+  macaron: { name: 'Rose macaron', kind: 'oven', cost: 30, n: 4, time: 9.5, price: 29, unlock: 850, lv: 5 },
+  affogato: { name: 'Affogato', kind: 'bar', cost: 7, n: 2, time: 5, price: 18, unlock: 900, lv: 6 },
+  pie: { name: 'Lemon meringue pie', kind: 'oven', cost: 34, n: 4, time: 10.5, price: 33, unlock: 1100, lv: 6 },
+  gateau: { name: 'Midnight gateau', kind: 'oven', cost: 42, n: 4, time: 12, price: 40, unlock: 1500, lv: 7 },
 };
 
 const UPGRADES = {
@@ -23,6 +31,9 @@ const UPGRADES = {
   record: { name: 'Record player', cost: 260, icon: 'record', text: 'Book clubs start warmer.' },
   cat: { name: 'Crema the shop cat', cost: 320, icon: 'cat', text: 'Nobody minds waiting near a cat. 20% longer.' },
   oven3: { name: 'Third oven', cost: 380, icon: 'oven', text: 'A full wall of ovens.' },
+  timer: { name: 'Brass kitchen timer', cost: 450, icon: 'timer', text: 'Golden moments last 2 seconds longer.', lv: 4 },
+  lamp: { name: 'Reading lamps', cost: 520, icon: 'lamp', text: 'Readers upstairs leave 5 coins, not 2.', lv: 4 },
+  basket: { name: 'Evening basket', cost: 650, icon: 'basket', text: 'Leftovers sell for twice as much.', lv: 5 },
 };
 
 const TAGS = {
@@ -52,6 +63,16 @@ const BOOKS = {
   wuther: { t: 'Wuthering Heights', a: 'Emily Brontë', g: ['romance', 'eerie'], c: '#4b5a70', cost: 90, b: 'Terrible people, extraordinary weather.', q: 'Is this a love story, or a warning about one?' },
   time: { t: 'The Time Machine', a: 'H. G. Wells', g: ['adventure', 'ideas'], c: '#2aa198', cost: 90, b: 'Dinner guests hear about the year 802,701.', q: 'Would you have got back into the machine?' },
   prince: { t: 'The Little Prince', a: 'Antoine de Saint-Exupéry', g: ['weepy', 'ideas'], c: '#ffe08a', cost: 110, b: 'A pilot, a small visitor, and a demanding rose.', q: 'What have you tamed, and are you still responsible for it?' },
+  persuasion: { t: 'Persuasion', a: 'Jane Austen', g: ['romance', 'weepy'], c: '#c27ba0', cost: 130, lv: 4, b: 'Eight years of regret, and one extremely good letter.', q: 'Was she wrong to listen to advice at nineteen?' },
+  willows: { t: 'The Wind in the Willows', a: 'Kenneth Grahame', g: ['cosy', 'adventure'], c: '#8fae5d', cost: 130, lv: 4, b: 'A river, a picnic, and a toad who must not drive.', q: 'Why do they all keep forgiving Toad?' },
+  holmes: { t: 'The Adventures of Sherlock Holmes', a: 'Arthur Conan Doyle', g: ['mystery', 'ideas'], c: '#3d5a80', cost: 140, lv: 4, b: 'Twelve cases, one violin, a very patient doctor.', q: 'Which case would you have solved before he did?' },
+  dracula: { t: 'Dracula', a: 'Bram Stoker', g: ['eerie', 'adventure'], c: '#5c1a2b', cost: 140, lv: 4, b: 'A solicitor should have left at the first howl.', q: 'At what point would you have left the castle?' },
+  eighty: { t: 'Around the World in Eighty Days', a: 'Jules Verne', g: ['adventure', 'romance'], c: '#e0a030', cost: 160, lv: 5, b: 'A bet, a timetable, and an elephant.', q: 'What did he actually win at the end?' },
+  rabbit: { t: 'The Velveteen Rabbit', a: 'Margery Williams', g: ['weepy', 'cosy'], c: '#d9b99b', cost: 160, lv: 5, b: 'A toy learns what being loved does to your fur.', q: 'What made something Real to you when you were small?' },
+  wallpaper: { t: 'The Yellow Wallpaper', a: 'Charlotte Perkins Gilman', g: ['eerie', 'ideas'], c: '#d4b72c', cost: 180, lv: 6, b: 'A rest cure, a locked room, and a pattern that moves.', q: 'When did you stop trusting the husband?' },
+  oz: { t: 'The Wonderful Wizard of Oz', a: 'L. Frank Baum', g: ['adventure', 'cosy'], c: '#4fa37a', cost: 180, lv: 6, b: 'Four travellers ask for things they already have.', q: 'Who needed the Wizard least?' },
+  view: { t: 'A Room with a View', a: 'E. M. Forster', g: ['romance', 'ideas'], c: '#e9967a', cost: 200, lv: 7, b: 'Florence, a field of violets, and a badly timed kiss.', q: 'Who in this book is being honest first?' },
+  carol: { t: 'A Christmas Carol', a: 'Charles Dickens', g: ['eerie', 'cosy'], c: '#9c2f3a', cost: 200, lv: 7, b: 'One miser, four ghosts, no sleep.', q: 'Which of the ghosts would have worked on you?' },
 };
 
 // Regulars: they visit, become friends, and come to the club.
@@ -65,6 +86,10 @@ const REGULARS = {
   joon: { name: 'Joon', line: 'Second violin. Cries at overtures.', g: ['romance', 'weepy'], fav: 'latte', look: { skin: S.e, hair: '#241c28', style: 'short', top: '#f2ac3c', trim: '#fff', glasses: 1 } },
   tolu: { name: 'Tolu', line: 'Studies philosophy and will tell you so.', g: ['ideas', 'eerie'], fav: 'tiramisu', look: { skin: S.d, hair: '#2a1a18', style: 'curls', top: '#e5506a', trim: '#ffecef' } },
   meera: { name: 'Meera', line: 'Runs marathons. Reads only on trains.', g: ['adventure', 'romance'], fav: 'cake', look: { skin: S.c, hair: '#241418', style: 'pony', top: '#2f6ea8', trim: '#ffcf6b' } },
+  noor: { name: 'Noor', line: 'Paints shop signs. Judges yours, kindly.', g: ['romance', 'ideas'], fav: 'eclair', lv: 4, look: { skin: S.c, hair: '#e5506a', style: 'hijab', top: '#f5e3d2', trim: '#e5506a', glasses: 1 } },
+  gus: { name: 'Gus', line: 'Retired lighthouse keeper. Sleeps badly on land.', g: ['eerie', 'weepy'], fav: 'mocha', lv: 4, look: { skin: S.a, hair: '#2f6ea8', style: 'beanie', top: '#f2ac3c', trim: '#02315c' } },
+  pilar: { name: 'Pilar', line: 'Detective, off duty. Mostly off duty.', g: ['mystery', 'cosy'], fav: 'chai', lv: 5, look: { skin: S.b, hair: '#241c28', style: 'bob', top: '#4b5a70', trim: '#ffecef' } },
+  theo: { name: 'Theo', line: 'Draws maps of places that closed down.', g: ['adventure', 'ideas'], fav: 'pie', lv: 6, look: { skin: S.d, hair: '#552015', style: 'short', top: '#2aa198', trim: '#ffcf6b', glasses: 1 } },
 };
 const LOOKS = { skin: Object.values(S), hair: ['#241c28', '#552015', '#b5733a', '#e3b15c', '#8d8792', '#8c2f3c'], style: ['short', 'bob', 'long', 'bun', 'pony', 'curls', 'beanie'], top: ['#e58a9b', '#2f6ea8', '#3f8a5a', '#f2ac3c', '#c9543f', '#8a4fa0', '#f5e3d2', '#4b5a70'], trim: ['#fff', '#ffcf6b', '#ffecef', '#17101a'] };
 
@@ -81,10 +106,22 @@ const MOMENTS = [
   { w: ['bram', 'meera', 'ines'], t: '{n} has drawn a map of the whole story.', o: [['Lay it on the rug and gather round it', 15, 'Four people are on the floor within a minute.'], ['Say it is lovely', 5, '{n} goes pink and passes it along.'], ['Ask about the theme instead', -5, 'The map goes back into the bag.']] },
   { w: ['desmond', 'odette'], t: '“In my day,” says {n}, “people read this differently.”', o: [['“How did you read it back then?”', 15, '{n} produces a copy with forty-year-old notes in the margins.'], ['“How do we read it now?”', 7, 'A thoughtful answer from the other side of the rug.'], ['“Times change”', -4, 'They do. Silence falls.']] },
   { t: '{n} asks what you thought of it, Nisha.', o: [['Tell them about the line you underlined', 15, 'Three other people underlined the same one.'], ['“I want to hear you first”', 4, 'Fair, if a little sneaky.'], ['Say it was nice', -3, 'They were hoping for more than nice.']] },
+  { w: ['gus', 'bram'], t: 'The lamp flickers. {n} says, “It does that when someone is lying.”', o: [['“Then who in the book made it flicker?”', 15, 'Everyone accuses a different character. The lamp behaves itself.'], ['Change the bulb', 3, 'Practical. A little less magical.'], ['Laugh it off', -4, '{n} was not joking.']] },
+  { w: ['pilar', 'noor'], t: '{n} has spotted a detail that nobody else noticed.', o: [['Have everyone find the page', 15, 'Pages turn all at once. Someone gasps.'], ['“Well spotted”', 5, '{n} nods, and lets it rest there.'], ['Say it is probably nothing', -6, 'It was not nothing.']] },
+  { w: ['theo', 'noor', 'gus'], t: '{n} is new to the circle and has sat by the door.', o: [['Swap seats so they are in the middle', 15, 'By the second cup {n} is finishing other people’s sentences.'], ['Wave', 5, '{n} waves back and moves one chair closer.'], ['Ask them to shut the door', -5, 'They do. From the inside, luckily.']] },
 ];
 const CLOSERS = { t: 'The cups are empty and it is nearly ten. How do you end the evening?', o: [['Everyone reads out one favourite line', 14, 'Somebody reads the last line last. Nobody moves for a moment.'], ['Vote on the next book', 8, 'A close vote. There will be lobbying all week.'], ['Start stacking chairs', -4, 'They take the hint.']] };
 
-const TITLES = [[0, 'Corner secret'], [30, 'Local favourite'], [90, 'Worth the detour'], [190, 'Talk of the town'], [340, 'City institution']];
+const TITLES = [[0, 'Corner secret'], [30, 'Local favourite'], [90, 'Worth the detour'], [190, 'Talk of the town'], [340, 'City institution'], [600, 'Name on the map'], [850, 'Written up abroad'], [1200, 'A reason to visit'], [1700, 'Living legend']];
+
+// From City institution on, every week has its own mood.
+// wait and rush multiply patience and the gap between customers; pay is extra coins per customer; book and bar are the chance of that kind of order.
+const EVENTS = [
+  { name: 'Rainy week', text: 'People linger, and most of them want a book.', wait: 1.2, book: .3 },
+  { name: 'Street festival', text: 'A busier street, and everyone pays 3 coins extra.', rush: .85, pay: 3 },
+  { name: 'Exam week', text: 'Students everywhere. Keep the drinks coming.', bar: .35, pay: 1 },
+  { name: 'Slow week', text: 'Fewer people, in no hurry, paying 4 coins extra.', wait: 1.3, rush: 1.2, pay: 4 },
+];
 
 const STAMPS = {
   first: ['Opening day', 'Close the shop for the first time'],
@@ -96,4 +133,9 @@ const STAMPS = {
   friend: ['On first-name terms', 'Reach five hearts with a regular'],
   shelf: ['No room on the shelf', 'Own every book'],
   cat: ['Management', 'Bring Crema home'],
+  served: ['Familiar faces', 'Serve 750 customers'],
+  clubs10: ['Ten Saturdays', 'Host ten book clubs'],
+  menu: ['The whole cookbook', 'Learn every recipe'],
+  friends: ['Everybody’s Nisha', 'Reach five hearts with every regular'],
+  legend: ['Living legend', 'Reach the very top rank'],
 };
