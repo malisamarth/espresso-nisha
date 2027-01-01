@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="nisha.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&family=Mochiy+Pop+One&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=c8f9b708">
 <style>
 /* When 3D is running, the drawn rooms and people stay in the page (they set the positions) but are not shown. */
 #app{isolation:isolate}
@@ -37,7 +37,7 @@
     <div class="acts">
       <button id="go" class="big">Open the shop</button>
       <button id="t-card" class="alt">Nisha’s library card</button>
-      <p class="love">With love from sum earth <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C-3 11 4 1 12 7c8-6 15 4 0 14Z"/></svg></p>
+      <p class="love">With love from sum earth <svg width="16" height="16" fill="#e5506a" style="display:inline-block" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21C-3 11 4 1 12 7c8-6 15 4 0 14Z"/></svg></p>
     </div>
   </section>
 
@@ -76,14 +76,14 @@
   <div id="veil" hidden><div id="sheet" role="dialog" aria-modal="true"></div></div>
   <div id="toast" role="status"></div>
 </main>
-<script src="art.js"></script>
-<script src="data.js"></script>
-<script src="music.js"></script>
+<script src="art.js?v=8731e952"></script>
+<script src="data.js?v=ba54de95"></script>
+<script src="music.js?v=de1967fb"></script>
 <script>
   // Tag each drawn person with their look, so the 3D scene can build the same one.
   { const draw = person; person = (l, extra = '') => draw(l, extra).replace('<svg ', `<svg data-look='${JSON.stringify(l)}' ${extra ? 'data-book="1"' : ''} `); }
 </script>
-<script src="game.js"></script>
-<script type="module" src="scene3d.js"></script>
+<script src="game.js?v=11216bea"></script>
+<script type="module" src="scene3d.js?v=a7965813"></script>
 </body>
 </html>
