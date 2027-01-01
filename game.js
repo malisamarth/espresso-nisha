@@ -92,6 +92,14 @@
     app.append(f); setTimeout(() => f.remove(), 1100);
   }
 
+  // A little shower of stars or hearts from wherever something good happened.
+  function burst(el, k = 'star', n = 8) {
+    const a = el.getBoundingClientRect(), b = app.getBoundingClientRect(), f = document.createElement('div');
+    f.className = 'burst'; f.style.left = a.left - b.left + a.width / 2 + 'px'; f.style.top = a.top - b.top + a.height * .35 + 'px';
+    f.innerHTML = Array.from({ length: n }, (_, i) => { const r = (i + Math.random() * .6) / n * 6.28, d = 34 + Math.random() * 30; return `<i style="--x:${(Math.cos(r) * d).toFixed()}px;--y:${(Math.sin(r) * d - 14).toFixed()}px">${icon(k)}</i>`; }).join('');
+    app.append(f); setTimeout(() => f.remove(), 900);
+  }
+
   /* ---------- scene ---------- */
   $('#t-awn').innerHTML = awning(); $('#t-awn2').innerHTML = awning();
   $('#loft').insertAdjacentHTML('afterbegin', loftArt());
@@ -111,6 +119,9 @@
     $('#h-rep').innerHTML = icon('star') + G.rep;
     $('#h-day').textContent = `${DAYS[G.day]}, week ${G.week}`;
     for (const u of ['lights', 'plants', 'record', 'cat']) app.classList.toggle('has-' + u, has(u));
+    for (const u of ['timer', 'lamp', 'basket']) app.classList.toggle('has-' + u, has(u));
+    for (const r of [5, 6, 7, 8]) app.classList.toggle('has-r' + r, tier() >= r);
+    for (const e of EVENTS) app.classList.toggle('has-' + e.look, ev() === e);
   }
   function mode(m) { app.dataset.mode = m; window.Music?.mood(m === 'title' ? 'eve' : m); hud(); }
   function open(html) { sheet.innerHTML = html; veil.hidden = false; sheet.scrollTop = 0; (sheet.querySelector('button:not(:disabled)') || sheet).focus?.({ preventScroll: true }); }
@@ -172,7 +183,7 @@
     } else if (s.s === 'gold' || s.s === 'done') {
       const it = ITEMS[s.k], st = D.stock[s.k] = D.stock[s.k] || { n: 0, p: 0 };
       st.n += it.n;
-      if (s.s === 'gold') { st.p += it.n; D.c.perfect++; G.st.perfect++; if (G.st.perfect >= 25) stamp('perfect'); fly(s.el, 'Perfect!'); SFX.gold(); } else SFX.ding();
+      if (s.s === 'gold') { st.p += it.n; D.c.perfect++; G.st.perfect++; if (G.st.perfect >= 25) stamp('perfect'); fly(s.el, 'Perfect!'); burst(s.el); SFX.gold(); } else SFX.ding();
       G.taught.take = 1; navigator.vibrate?.(12);
       const k = s.k; s.s = 'idle'; paint(s); drawCase(k);
     } else if (s.s === 'burnt') { s.s = 'idle'; paint(s); SFX.tap(); }
@@ -243,7 +254,7 @@
       const ok = BOOKS[b.dataset.b].g.includes(c.tag);
       close(); c.want.find(w => w.k === 'book').got = true; c.lent = 1;
       c.el.querySelectorAll('.bub .ic')[c.want.findIndex(w => w.k === 'book')].classList.add('got');
-      if (ok) { c.pay += 8; c.bonus = 1; D.c.lent++; G.st.lent++; if (G.st.lent >= 20) stamp('lend'); if (c.reg) friend(c.reg, .5); say('That one. You will love it.'); SFX.gold(); }
+      if (ok) { c.pay += 8; c.bonus = 1; D.c.lent++; G.st.lent++; if (G.st.lent >= 20) stamp('lend'); if (c.reg) friend(c.reg, .5); say('That one. You will love it.'); burst(c.el, 'heart', 6); SFX.gold(); }
       else { c.pay += 2; say('Hmm. Not quite their mood.'); SFX.page(); }
       D.sayT = 2; hop();
       if (c.want.every(w => w.got)) finish(c); else glow(c);

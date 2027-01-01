@@ -252,3 +252,21 @@ dt,dd{margin:0}dd{font-weight:800;text-align:right}
 .safe{margin-top:12px}
 textarea{width:100%;font:500 16px/1.4 inherit;font-family:inherit;border:2.6px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);padding:10px 12px;resize:none;word-break:break-all;user-select:text;-webkit-user-select:text}
 textarea:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+
+/* weekly moods, visible upgrades and rank stars */
+.has-rain .u-rain,.has-fest .u-fest,.has-exam .u-exam,.has-slow .u-slow,.has-lamp .u-lamp,.has-basket .u-basket,.has-timer .u-timer,.has-r5 .u-r5,.has-r6 .u-r6,.has-r7 .u-r7,.has-r8 .u-r8{display:inline}
+.has-rain .sky{filter:saturate(.35) brightness(.82)}
+.drop{animation:drip .8s linear infinite}
+@keyframes drip{to{transform:translate(-30px,125px)}}
+.beam{opacity:.2;animation:beam 6s ease-in-out infinite}
+@keyframes beam{50%{opacity:.34}}
+.night .beam{display:none}
+.halo{opacity:.12;transition:opacity 1.5s}
+.night .halo{opacity:.42}
+.eyes{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.6s infinite}
+.cust:nth-child(even) .eyes,.seat:nth-child(even) .eyes,.gst:nth-child(even) .eyes{animation-delay:-1.7s}
+@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
+.burst{position:absolute;z-index:8;pointer-events:none}
+.burst i{position:absolute;margin:-9px;animation:burst .85s ease-out forwards}
+.burst .ic{width:18px;height:18px}
+@keyframes burst{from{transform:scale(.2)}60%{opacity:1}to{transform:translate(var(--x),var(--y)) scale(1) rotate(50deg);opacity:0}}

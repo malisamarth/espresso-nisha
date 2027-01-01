@@ -117,10 +117,10 @@ const TITLES = [[0, 'Corner secret'], [30, 'Local favourite'], [90, 'Worth the d
 // From City institution on, every week has its own mood.
 // wait and rush multiply patience and the gap between customers; pay is extra coins per customer; book and bar are the chance of that kind of order.
 const EVENTS = [
-  { name: 'Rainy week', text: 'People linger, and most of them want a book.', wait: 1.2, book: .3 },
-  { name: 'Street festival', text: 'A busier street, and everyone pays 3 coins extra.', rush: .85, pay: 3 },
-  { name: 'Exam week', text: 'Students everywhere. Keep the drinks coming.', bar: .35, pay: 1 },
-  { name: 'Slow week', text: 'Fewer people, in no hurry, paying 4 coins extra.', wait: 1.3, rush: 1.2, pay: 4 },
+  { name: 'Rainy week', look: 'rain', text: 'People linger, and most of them want a book.', wait: 1.2, book: .3 },
+  { name: 'Street festival', look: 'fest', text: 'A busier street, and everyone pays 3 coins extra.', rush: .85, pay: 3 },
+  { name: 'Exam week', look: 'exam', text: 'Students everywhere. Keep the drinks coming.', bar: .35, pay: 1 },
+  { name: 'Slow week', look: 'slow', text: 'Fewer people, in no hurry, paying 4 coins extra.', wait: 1.3, rush: 1.2, pay: 4 },
 ];
 
 const STAMPS = {

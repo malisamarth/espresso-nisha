@@ -70,7 +70,7 @@ function person(l, extra = '') {
     <path fill="${l.top}" d="M30 86c-10 5-15 16-13 24 2 5 9 4 11-1ZM70 86c10 5 15 16 13 24-2 5-9 4-11-1Z"/>
     ${head}
     <g fill="#ff8fa055" stroke="none"><ellipse cx="18" cy="63" rx="6" ry="4"/><ellipse cx="62" cy="64" rx="7" ry="4"/></g>
-    <g fill="${INK}" stroke="none"><ellipse cx="25" cy="54" rx="4.500" ry="6.500"/><ellipse cx="51" cy="54" rx="5" ry="7"/></g>
+    <g class="eyes" fill="${INK}" stroke="none"><ellipse cx="25" cy="54" rx="4.500" ry="6.500"/><ellipse cx="51" cy="54" rx="5" ry="7"/></g>
     <g fill="#fff" stroke="none"><circle cx="24" cy="51" r="1.700"/><circle cx="50" cy="51" r="1.900"/></g>
     ${l.glasses ? '<g fill="#ffffff33"><circle cx="24" cy="54" r="11"/><circle cx="52" cy="54" r="12"/><path d="M35 53h5M64 52l20-3"/></g>' : ''}
     <path class="m-n" d="M34 71h7"/><path class="m-h" fill="#7a1726" d="M31 68c3 10 13 9 15 0Z"/><g class="m-a"><path d="M32 74c3-5 9-5 12 0M18 43l10 4M46 47l11-4"/></g>
@@ -107,6 +107,12 @@ function shelf(x, y, w, rows, seed) {
 const roomSvg = (w, h, body, al = 'xMidYMax') =>
   `<svg class="room" viewBox="0 0 ${w} ${h}" preserveAspectRatio="${al} slice" aria-hidden="true" fill="none" stroke="${INK}" stroke-width="2.600" stroke-linejoin="round" stroke-linecap="round">${body}</svg>`;
 
+/* ---------- things that come and go: weekly moods, upgrades, ranks ---------- */
+const rain = (x, y, w, h, n) => `<g class="u-rain" stroke="#dff0ff" stroke-width="2"><svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${Array.from({ length: n }, (_, i) => `<path class="drop" style="animation-delay:-${(i * .37 % 1).toFixed(2)}s" d="M${(i * 37 % w) + 6} ${-16}l-4 13"/>`).join('')}</svg></g>`;
+const bunting = (y, dip) => { const cs = ['#e5506a', '#ffcf6b', '#2f6ea8', '#fff', '#3f8a5a']; let o = ''; for (let i = 0; i < 16; i++) { const x = i * 26 - 4, t = (x % 134) / 134, d = y + dip * 4 * t * (1 - t); o += `<path fill="${cs[i % 5]}" d="M${x} ${d.toFixed(1)}h20l-10 19Z"/>`; } return `<g class="u-fest" stroke-width="2">${o}</g>`; };
+const sconce = x => `<g class="u-lamp"><circle class="halo" cx="${x}" cy="84" r="30" fill="#ffdf8a" stroke="none"/><path stroke-width="3" d="M${x} 92v12"/><path fill="#ffcf6b" d="M${x - 6} 74h12l5 18h-22Z"/><circle cx="${x}" cy="106" r="3.500" fill="#7a1726"/></g>`;
+const pile = (x, y, cs) => cs.map((c, i) => `<rect x="${x + (i % 2 ? 3 : 0)}" y="${y - 9 * (i + 1)}" width="${34 - i * 2}" height="9" rx="1.500" fill="${c}"/>`).join('');
+
 const loftArt = () => roomSvg(400, 230, `
   <rect x="-300" y="-300" width="1000" height="540" fill="#0b4070" stroke="none"/>
   <path stroke="#ffffff10" stroke-width="10" d="M130 -50v280M165 -50v280M200 -50v280M235 -50v280M270 -50v280"/>
@@ -114,10 +120,13 @@ const loftArt = () => roomSvg(400, 230, `
   <path class="sky" d="M150 138V84c0-66 100-66 100 0v54Z"/>
   <g class="moon" stroke="none"><circle cx="222" cy="68" r="11" fill="#fff3cf"/><g fill="#fff"><circle cx="172" cy="74" r="1.600"/><circle cx="188" cy="54" r="1.400"/><circle cx="208" cy="98" r="1.500"/><circle cx="166" cy="104" r="1.300"/></g></g>
   <path fill="#02315c" class="town" stroke="none" d="M152 137v-20h12v-9l8-7 8 7v9h10v-16h14v12h12v-8l9-8 9 8v6h14v26Z"/>
-  <path d="M150 138V84c0-66 100-66 100 0v54ZM200 35v103M150 92h100"/><path fill="#7d3a22" d="M142 138h116v8H142Z"/>
+  ${rain(152, 42, 96, 94, 16)}<path d="M150 138V84c0-66 100-66 100 0v54ZM200 35v103M150 92h100"/><path fill="#7d3a22" d="M142 138h116v8H142Z"/>
   <path fill="#a32a3d" d="M140 32c18-8 24 2 22 24-2 30-8 50-20 74-8-30-9-70-2-98ZM260 32c-18-8-24 2-22 24 2 30 8 50 20 74 8-30 9-70 2-98Z"/>
   <path fill="#7d3a22" d="M-300 208h1000v40h-1000Z"/><path stroke="#552015" d="M-300 219h1000"/>
   <ellipse cx="200" cy="214" rx="112" ry="9" fill="#e58a9b"/>
+  <g class="u-slow" stroke="none"><path class="beam" fill="#fff3b8" d="M152 60L196 42 150 214H20ZM204 42l44 18 132 154H230Z"/></g>
+  ${sconce(129)}${sconce(271)}
+  <g class="u-exam">${pile(8, 210, ['#2f6ea8', '#c9543f', '#ffcf6b', '#3f8a5a', '#e58a9b'])}${pile(354, 210, ['#7a1726', '#ffcf6b', '#2aa198', '#8a4fa0'])}<path fill="#fff" d="M352 162l26-5 4 15-26 5Z"/><path stroke-width="1.600" d="M358 165l14-3M359 169l14-3"/></g>
   <g class="u-lights" transform="translate(0 26)"><path d="M-10 20C60 46 100 46 140 22s90 26 130 2 90 18 140-4"/><g fill="#ffdf8a">${[20, 52, 84, 116, 162, 200, 238, 286, 322, 360].map((x, i) => `<circle class="bulb" cx="${x}" cy="${[33, 39, 39, 34, 32, 38, 38, 27, 28, 30][i]}" r="5.500"/>`).join('')}</g></g>
   <g class="u-plants"><path fill="#3f8a5a" d="M129 192c-18-6-22-22-20-36 12 2 20 16 20 36ZM129 192c-2-18 6-30 17-36 4 16-4 30-17 36ZM129 192c-7-16-6-32 0-46 7 14 7 30 0 46Z"/><path fill="#e58a9b" d="M116 190h27l-4 20h-19Z"/></g>
   <g class="u-record"><path fill="#552015" d="M262 176h36v32h-36Z"/><path fill="#ffcf6b" d="M279 170c-2-14-6-20-16-26 14-8 30-4 34 4-6 6-10 12-12 22Z"/><ellipse cx="280" cy="176" rx="15" ry="4" fill="#2a2230"/></g>
@@ -129,7 +138,13 @@ const shopArt = () => roomSvg(400, 240, `
   <path fill="#a32a3d" d="M-300 146h1000v46h-1000Z"/><path fill="#7a1726" d="M-300 140h1000v9h-1000Z"/><path stroke="#7a1726" d="${Array.from({ length: 26 }, (_, i) => `M${-200 + i * 32} 152v38`).join('')}"/>
   <path fill="#f4b3bd" d="M-300 192h1000v60h-1000Z"/><g fill="#ffecef" stroke="none">${Array.from({ length: 13 }, (_, i) => `<path d="M${-120 + i * 50} 193h25l-4 20h-26ZM${-150 + i * 50} 213h26l-5 30h-28Z"/>`).join('')}</g><path d="M-300 192h1000"/>
   <g><path fill="#552015" d="M14 26h92v8H14Z"/><path fill="#ffcf6b" d="M22 10h14v16H22Z"/><path fill="#e5506a" d="M42 6h14v20H42Z"/><path fill="#fff" d="M62 12h14v14H62Z"/><path fill="#f5e3d2" d="M82 8h15v18H82Z"/><path d="M20 10h18M40 6h18M60 12h18M80 8h19"/></g>
-  <g><path fill="#02315c" d="M334 190V52c0-8 4-12 12-12h46c8 0 12 4 12 12v138Z"/><path fill="#bfe0f2" class="sky" d="M344 118V60c0-6 3-9 8-9h34c6 0 9 3 9 9v58Z"/><path d="M344 86h51M370 51v67"/><circle cx="342" cy="138" r="4" fill="#ffcf6b"/></g>`);
+  ${bunting(-2, 9)}
+  <g class="u-basket"><path d="M22 52C22 30 52 30 52 52M37 34v3"/><path fill="#e89a48" d="M20 53c0-7 9-8 13-2 3-7 17-6 18 2Z"/><path fill="#c98a5c" d="M17 53h40l-5 18H22Z"/><path d="M20 62h34"/></g>
+  <g class="u-timer"><path d="M80 34v8"/><circle cx="80" cy="56" r="14" fill="#ffcf6b"/><circle cx="80" cy="56" r="9" fill="#fff"/><path d="M80 56v-6M80 56l4 3"/></g>
+  <g stroke-width="2">${[5, 6, 7, 8].map((r, i) => `<path class="u-r${r}" fill="#ffcf6b" transform="translate(${321 + i * 16} 20) scale(.34)" d="M24 5l6 12 13 2-9.500 9.500L36 42l-12-6-12 6 2.500-13.500L5 19l13-2Z"/>`).join('')}</g>
+  <path class="u-r8" fill="#ffcf6b" d="M-300 139h1000v10h-1000Z"/>
+  <g><path fill="#02315c" d="M334 190V52c0-8 4-12 12-12h46c8 0 12 4 12 12v138Z"/><path fill="#bfe0f2" class="sky" d="M344 118V60c0-6 3-9 8-9h34c6 0 9 3 9 9v58Z"/>${rain(345, 53, 48, 64, 8)}<path d="M344 86h51M370 51v67"/><circle cx="342" cy="138" r="4" fill="#ffcf6b"/></g>
+  <g class="u-rain"><g fill="#9fd0ea" stroke="none" opacity=".8"><ellipse cx="330" cy="222" rx="34" ry="6"/><ellipse cx="205" cy="230" rx="24" ry="4"/></g><path fill="#e5506a" d="M312 176l8-52 8 52Z"/><path d="M320 124v-12c0-7 9-7 9 0"/><path fill="#8d8792" d="M308 164h25l-3 34h-19Z"/></g>`);
 
 const awning = () => {
   let o = '<svg class="awn" viewBox="0 0 400 46" preserveAspectRatio="none" aria-hidden="true" stroke="#17101a" stroke-width="2.600">';
