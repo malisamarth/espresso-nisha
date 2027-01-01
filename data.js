@@ -111,12 +111,12 @@ const BOOKS = {
 // Regulars: they visit, become friends, and come to the club.
 const S = { a: '#ffdcc8', b: '#e8b48c', c: '#b97a50', d: '#7d4a2e', e: '#f3c9a5' };
 const REGULARS = {
-  odette: { name: 'Odette', line: 'Drove the number 9 tram for thirty years.', g: ['mystery', 'romance'], fav: 'tart', look: { skin: S.a, hair: '#d9d3dc', style: 'bun', top: '#8a4fa0', trim: '#ffcf6b', glasses: 1 } },
+  odette: { name: 'Lata', line: 'Drove the number 9 tram for thirty years.', g: ['mystery', 'romance'], fav: 'tart', look: { skin: S.a, hair: '#d9d3dc', style: 'bun', top: '#8a4fa0', trim: '#ffcf6b', glasses: 1 } },
   bram: { name: 'Bram', line: 'Sixteen, all black clothes, scared of moths.', g: ['eerie', 'adventure'], fav: 'cookie', look: { skin: S.a, hair: '#3b3146', style: 'beanie', top: '#3b3146', trim: '#e5506a' } },
   farida: { name: 'Farida', line: 'Night nurse. Reads on the last quiet hour.', g: ['cosy', 'weepy'], fav: 'bun', look: { skin: S.b, hair: '#2aa198', style: 'hijab', top: '#dff3f0', trim: '#2aa198' } },
   desmond: { name: 'Desmond', line: 'Repairs clocks. Arrives exactly on time.', g: ['ideas', 'mystery'], fav: 'espresso', look: { skin: S.d, hair: '#cfc8cf', style: 'bald', top: '#c9543f', trim: '#ffecef' } },
   ines: { name: 'Ines', line: 'Botanist. Has soil on everything she owns.', g: ['cosy', 'adventure'], fav: 'croissant', look: { skin: S.e, hair: '#c9543f', style: 'curls', top: '#3f8a5a', trim: '#ffcf6b' } },
-  joon: { name: 'Joon', line: 'Second violin. Cries at overtures.', g: ['romance', 'weepy'], fav: 'latte', look: { skin: S.e, hair: '#241c28', style: 'short', top: '#f2ac3c', trim: '#fff', glasses: 1 } },
+  joon: { name: 'Arjun', line: 'Second violin. Cries at overtures.', g: ['romance', 'weepy'], fav: 'latte', look: { skin: S.e, hair: '#241c28', style: 'short', top: '#f2ac3c', trim: '#fff', glasses: 1 } },
   tolu: { name: 'Tolu', line: 'Studies philosophy and will tell you so.', g: ['ideas', 'eerie'], fav: 'tiramisu', look: { skin: S.d, hair: '#2a1a18', style: 'curls', top: '#e5506a', trim: '#ffecef' } },
   meera: { name: 'Meera', line: 'Runs marathons. Reads only on trains.', g: ['adventure', 'romance'], fav: 'cake', look: { skin: S.c, hair: '#241418', style: 'pony', top: '#2f6ea8', trim: '#ffcf6b' } },
   kabir: { name: 'Kabir', line: 'Dabbawala. Has never once been late.', g: ['adventure', 'mystery'], fav: 'cutting', look: { skin: S.c, hair: '#ffffff', style: 'beanie', top: '#f5e3d2', trim: '#2f6ea8' } },
