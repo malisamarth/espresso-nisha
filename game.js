@@ -12,7 +12,7 @@
   /* ---------- saved state ---------- */
   const fresh = () => ({
     coins: 40, rep: 0, week: 1, day: 3, phase: 'day', recipes: ['croissant', 'cookie', 'espresso'], ups: [],
-    books: ['pride', 'hound', 'frank', 'anne', 'treasure', 'women'], read: [], friends: {}, clubs: [], stamps: [], about: '', trend: '', mute: false, taught: {},
+    books: ['pride', 'hound', 'frank', 'anne', 'treasure', 'women'], read: [], friends: {}, clubs: [], stamps: [], about: '', trend: '', mute: false, music: true, taught: {},
     menu: [], top: 0, keep: [], // menu: today's choices once there are more than fit; top: highest rank; keep: scrapbook
     st: { served: 0, perfect: 0, lent: 0, days: 0, sold: {} }, last: null,
   });
@@ -27,7 +27,7 @@
     const g = {
       coins: int(s.coins), rep: int(s.rep), week: int(s.week) || 1, day: Math.min(5, int(s.day)), phase: s.phase === 'eve' ? 'eve' : 'day',
       recipes: [...new Set([...f.recipes, ...known(s.recipes, ITEMS)])], ups: known(s.ups, UPGRADES), books: [...new Set([...f.books, ...known(s.books, BOOKS)])], read: known(s.read, BOOKS),
-      friends: nums(s.friends, REGULARS), stamps: known(s.stamps, STAMPS), about: String(s.about || '').slice(0, 70), trend: Object.hasOwn(TAGS, s.trend) ? s.trend : '', mute: !!s.mute,
+      friends: nums(s.friends, REGULARS), stamps: known(s.stamps, STAMPS), about: String(s.about || '').slice(0, 70), trend: Object.hasOwn(TAGS, s.trend) ? s.trend : '', mute: !!s.mute, music: s.music !== false,
       clubs: list(s.clubs).filter(c => Object.hasOwn(BOOKS, c.b)).map(c => ({ w: int(c.w), b: c.b, s: clamp(int(c.s), 1, 5) })),
       taught: Object.fromEntries(Object.keys(s.taught || {}).map(k => [k, 1])), menu: known(s.menu, ITEMS), top: clamp(int(s.top), 0, TITLES.length - 1),
       keep: list(s.keep).map(k => ({ t: clamp(int(k.t), 0, TITLES.length - 1), w: int(k.w), s: int(k.s), p: int(k.p), l: int(k.l) })),
@@ -68,14 +68,20 @@
 
   /* ---------- sound ---------- */
   let ac;
+  const audio = () => { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state !== 'running') ac.resume(); return ac; };
   function snd(notes, type = 'triangle', vol = .09) {
     if (G.mute) return;
     try {
-      ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume();
+      audio();
       notes.forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .07; o.type = type; o.frequency.value = f; g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + .22); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + .24); });
     } catch { }
   }
   const SFX = { tap: () => snd([330]), ding: () => snd([880, 1320]), gold: () => snd([784, 988, 1319]), pay: () => snd([659, 988]), bad: () => snd([220, 165], 'sawtooth', .04), page: () => snd([520, 440], 'sine'), win: () => snd([523, 659, 784, 1047, 1319]) };
+
+  // Music starts with the first tap, rests while the game is out of sight, and follows the time of day.
+  const music = () => { try { window.Music?.set(G.music); if (G.music) window.Music?.start(audio()); } catch { } };
+  addEventListener('click', music);
+  document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
 
   let toastT;
   function toast(t) { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('on'), 2300); }
@@ -106,7 +112,7 @@
     $('#h-day').textContent = `${DAYS[G.day]}, week ${G.week}`;
     for (const u of ['lights', 'plants', 'record', 'cat']) app.classList.toggle('has-' + u, has(u));
   }
-  function mode(m) { app.dataset.mode = m; hud(); }
+  function mode(m) { app.dataset.mode = m; window.Music?.mood(m === 'title' ? 'eve' : m); hud(); }
   function open(html) { sheet.innerHTML = html; veil.hidden = false; sheet.scrollTop = 0; (sheet.querySelector('button:not(:disabled)') || sheet).focus?.({ preventScroll: true }); }
   function close() { veil.hidden = true; sheet.innerHTML = ''; D && (D.hold = null); }
   const on = (sel, fn, root = sheet) => root.querySelectorAll(sel).forEach(b => b.onclick = () => fn(b));
@@ -513,12 +519,13 @@
   function pause() {
     if (D) D.paused = true;
     const draw = () => {
-      open(`<h2>${D ? 'The shop is paused' : 'Paused'}</h2><button class="big" data-a="go">Carry on</button><button class="alt" data-a="mute">Sound: ${G.mute ? 'off' : 'on'}</button><button class="alt" data-a="title">Title screen</button>${D ? '<p>Leaving now restarts today. Coins you spent or earned today are put back.</p>' : ''}`);
+      open(`<h2>${D ? 'The shop is paused' : 'Paused'}</h2><button class="big" data-a="go">Carry on</button><button class="alt" data-a="mute">Sounds: ${G.mute ? 'off' : 'on'}</button><button class="alt" data-a="music">Music: ${G.music ? 'on' : 'off'}</button><button class="alt" data-a="title">Title screen</button>${D ? '<p>Leaving now restarts today. Coins you spent or earned today are put back.</p>' : ''}`);
       on('button', b => {
         const a = b.dataset.a;
         if (a === 'mute') { G.mute = !G.mute; if (!D) save(); return draw(); }
+        if (a === 'music') { G.music = !G.music; music(); if (!D) save(); return draw(); }
         close(); if (D) D.paused = false;
-        if (a === 'title') { D = null; C = null; const m = G.mute; G = load() || G; G.mute = m; save(); title(); }
+        if (a === 'title') { D = null; C = null; const m = G.mute, mu = G.music; G = load() || G; G.mute = m; G.music = mu; save(); title(); }
       });
     };
     draw();
@@ -532,7 +539,7 @@
     const draw = ask => {
       open(profile() + `<button class="big">Close</button>${G.st.days ? `<button class="alt">${ask ? 'Yes, erase everything and start again' : 'Start a new game'}</button>` : ''}`);
       bindProfile(sheet); on('.big', close);
-      on('.alt:not(.safe)', () => { if (!ask) { draw(true); sheet.scrollTop = 1e6; return; } const a = G.about; G = fresh(); G.about = a; save(); close(); title(); });
+      on('.alt:not(.safe)', () => { if (!ask) { draw(true); sheet.scrollTop = 1e6; return; } const { about, mute, music: mu } = G; G = { ...fresh(), about, mute, music: mu }; save(); close(); title(); });
     };
     draw();
   };
